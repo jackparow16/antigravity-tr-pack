@@ -1,0 +1,5 @@
+node_modules/
+.tmp/
+*.log
+audit-report.json
+collected-missing.json

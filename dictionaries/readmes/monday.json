@@ -1,0 +1,21 @@
+{
+  "Bring monday.com into Antigravity. Create, update and assign items, write docs and set up forms without leaving your editor.": "monday.com'u Antigravity içine taşıyın. Düzenleyicinizden ayrılmadan öğeler oluşturun, güncelleyin ve atayın; belgeler yazın ve formlar kurun.",
+  "What you get": "Neler Kazanırsınız",
+  "[[0]] - the official monday.com MCP server ([[1]]), with tools for boards, items, columns, docs, forms, dashboards, workspaces and more.": "[[0]] - panolar, öğeler, sütunlar, belgeler, formlar, panolar ve çalışma alanları için araçlar sunan resmî monday.com MCP sunucusu ([[1]]).",
+  "[[0]] - first-run setup: builds a board tailored to your work, with starter items and an automation.": "[[0]] - ilk kurulum: işinize özel bir panoyu başlangıç öğeleri ve bir otomasyonla birlikte kurar.",
+  "[[0]] - create, update, assign and move items, with correct column-value formats.": "[[0]] - doğru sütun değeri biçimleriyle öğeler oluşturun, güncelleyin, atayın ve taşıyın.",
+  "[[0]] - create, read, edit and comment on monday docs, including live column embeds and mentions.": "[[0]] - canlı sütun gömmeleri ve bahsetmeler dâhil monday belgeleri oluşturun, okuyun, düzenleyin ve yorumlayın.",
+  "[[0]] - create, edit and publish monday WorkForms.": "[[0]] - monday WorkForms formları oluşturun, düzenleyin ve yayımlayın.",
+  "Getting started": "Başlarken",
+  "Install the plugin from [[0]] in Antigravity, or from the terminal:": "Eklentiyi Antigravity içindeki [[0]] bölümünden veya terminalden kurun:",
+  "On first use, sign in to monday.com in the browser window that opens and approve access.": "İlk kullanımda açılan tarayıcı penceresinde monday.com hesabınıza giriş yapın ve erişimi onaylayın.",
+  "Try a starter prompt, or ask something like \"Mark the 'Login bug' item on my Sprint board as Done\"": "Bir başlangıç istemi deneyin veya \"Sprint panomdaki 'Login bug' öğesini Done olarak işaretle\" gibi bir şey isteyin",
+  "You only get access to what your monday.com user can already see. Account admins can manage AI connector access in [[0]].": "Yalnızca monday.com kullanıcınızın zaten görebildiği verilere erişirsiniz. Hesap yöneticileri yapay zekâ bağlayıcı erişimini [[0]] üzerinden yönetebilir.",
+  "Support": "Destek",
+  "Help: [[0]]": "Yardım: [[0]]",
+  "Contact: support@monday.com": "İletişim: support@monday.com",
+  "monday.com MCP server": "monday.com MCP sunucusu",
+  "Skills": "Beceriler",
+  "Customizations → Plugins": "Özelleştirmeler → Eklentiler",
+  "Administration → AI governance → AI permissions": "Yönetim → Yapay zekâ yönetişimi → Yapay zekâ izinleri"
+}

@@ -1,0 +1,7 @@
+{
+  "Google Home Developer": "Google Home Developer",
+  "Connects your coding agent to the remote Google Home Developer MCP server ([[0]]) for official Google Home, Matter, and OpenThread documentation search and Cloud-to-cloud integration diagnostics.": "Kodlama ajanınızı resmî Google Home, Matter ve OpenThread belge araması ile Buluttan buluta entegrasyon tanılamaları için uzak Google Home Developer MCP sunucusuna ([[0]]) bağlar.",
+  "For available tools, authentication setup, and usage examples, see the [[0]].": "Kullanılabilir araçlar, kimlik doğrulama kurulumu ve kullanım örnekleri için [[0]] sayfasına bakın.",
+  "When configuring OAuth 2.0 or Application Default Credentials for this plugin in [[0]], use the namespaced server key [[1]].": "Bu eklenti için [[0]] içinde OAuth 2.0 veya Application Default Credentials yapılandırırken ad alanlı sunucu anahtarı olarak [[1]] kullanın.",
+  "Google Home Developer MCP documentation": "Google Home Developer MCP belgeleri"
+}

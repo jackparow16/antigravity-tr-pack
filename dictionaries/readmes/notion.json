@@ -1,0 +1,18 @@
+{
+  "Notion plugin for Antigravity": "Antigravity için Notion Eklentisi",
+  "Connects [[0]] to the [[1]] and adds the [[2]].": "[[0]] ile [[1]] bağlantısını kurar ve [[2]] paketini ekler.",
+  "Install": "Kurulum",
+  "The first Notion tool call opens a browser window to authorize your workspace.": "İlk Notion araç çağrısı çalışma alanınızı yetkilendirmek için bir tarayıcı penceresi açar.",
+  "What's included": "Neler Dahil",
+  "File": "Dosya",
+  "Purpose": "Amaç",
+  "Antigravity manifest": "Antigravity bildirim dosyası",
+  "Notion MCP server at [[0]] (OAuth)": "[[0]] adresindeki Notion MCP sunucusu (OAuth)",
+  "Plugin icon": "Eklenti simgesi",
+  "Generated from [[0]]. Do not edit.": "[[0]] kaynağından üretilmiştir. Düzenlemeyin.",
+  "Maintain": "Bakım",
+  "Edit skills in [[0]], then run [[1]] from the repository root and commit the result. CI runs [[2]] and fails when [[3]] is out of date.": "Becerileri [[0]] içinde düzenleyin, ardından depo kökünden [[1]] komutunu çalıştırıp sonucu işleyin. CI, [[2]] çalıştırır ve [[3]] güncel değilse başarısız olur.",
+  "Check the plugin the way Antigravity loads it:": "Eklentiyi Antigravity'nin yüklediği biçimde denetleyin:",
+  "Notion MCP server": "Notion MCP sunucusu",
+  "MCP client skills": "MCP istemci becerileri"
+}

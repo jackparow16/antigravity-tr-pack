@@ -1,0 +1,33 @@
+{
+  "name": "antigravity-tr-pack",
+  "version": "1.3.1",
+  "description": "Google Antigravity Desktop (v2.37.0+) için bağımsız, modüler Türkçe arayüz, eklenti, beceri ve pazar dil paketi",
+  "main": "src/patcher.js",
+  "bin": {
+    "antigravity-tr-pack": "bin/antigravity-tr-pack.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "audit": "node bin/antigravity-tr-pack.js audit",
+    "status": "node bin/antigravity-tr-pack.js status",
+    "validate-dicts": "node scripts/validate-dictionaries.js"
+  },
+  "keywords": [
+    "antigravity",
+    "antigravity-desktop",
+    "turkish",
+    "turkish-language-pack",
+    "turkce",
+    "localization"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@electron/asar": "^4.3.1"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

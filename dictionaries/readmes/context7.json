@@ -1,0 +1,23 @@
+{
+  "Context7 Plugin for Antigravity": "Antigravity için Context7 Eklentisi",
+  "Context7 solves a common problem with AI coding assistants: outdated training data and hallucinated APIs. Instead of relying on stale knowledge, Context7 fetches current documentation directly from source repositories.": "Context7, yapay zekâ kodlama asistanlarındaki yaygın bir sorunu çözer: eski eğitim verileri ve uydurma API'ler. Bayat bilgiye dayanmak yerine güncel belgeleri doğrudan kaynak depolardan getirir.",
+  "What's Included": "Neler Dahil",
+  "[[0]] — Connects Antigravity to Context7's documentation service": "[[0]] — Antigravity'yi Context7 belge hizmetine bağlar",
+  "[[0]] — A [[1]] skill with instructions on resolving libraries and fetching documentation": "[[0]] — Kütüphaneleri çözümleme ve belge getirme yönergelerini içeren bir [[1]] becerisi",
+  "Authentication": "Kimlik Doğrulama",
+  "After you install the plugin, open [[0]] and click [[1]] next to the [[2]] server. Sign in to Context7 in your browser to connect.": "Eklentiyi kurduktan sonra [[0]] bölümünü açın ve [[2]] sunucusunun yanındaki [[1]] düğmesine tıklayın. Bağlanmak için tarayıcınızda Context7 ile oturum açın.",
+  "Available Tools": "Kullanılabilir Araçlar",
+  "Searches for libraries and returns Context7-compatible identifiers.": "Kütüphaneleri arar ve Context7 uyumlu tanımlayıcılar döndürür.",
+  "Fetches documentation for a specific library, ranked by relevance to your question.": "Belirli bir kütüphanenin belgelerini sorunuzla ilgisine göre sıralayarak getirir.",
+  "Usage Examples": "Kullanım Örnekleri",
+  "The plugin works automatically when you ask about libraries:": "Kütüphaneler hakkında soru sorduğunuzda eklenti otomatik olarak çalışır:",
+  "\"How do I set up authentication in Next.js 16?\"": "\"Next.js 16'da kimlik doğrulaması nasıl kurulur?\"",
+  "\"Show me React Server Components examples\"": "\"React Server Components örneklerini göster\"",
+  "\"What's the Prisma syntax for relations?\"": "\"Prisma'da ilişkiler için sözdizimi nasıldır?\"",
+  "Version Pinning": "Sürüm Sabitleme",
+  "To get documentation for a specific version, include the version in the library ID:": "Belirli bir sürüme ait belgeleri almak için kütüphane kimliğine sürümü ekleyin:",
+  "The [[0]] tool returns available versions, so you can pick the one that matches your project.": "[[0]] aracı kullanılabilir sürümleri döndürür; böylece projenizle eşleşen sürümü seçebilirsiniz.",
+  "MCP Server": "MCP Sunucusu",
+  "Agent Settings → Customizations": "Ajan Ayarları → Özelleştirmeler",
+  "Authenticate": "Kimlik Doğrula"
+}
