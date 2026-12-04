@@ -124,5 +124,6 @@
   "Show what is in my Trello Inbox and suggest a board and list for each card.": "Trello Gelen Kutumda neler olduğunu göster ve her kart için bir pano ve liste öner.",
   "Bu projedeki kodu incele, hataları ve iyileştirme önerilerini Türkçe olarak özetle.": "Bu projedeki kodu incele, hataları ve iyileştirme önerilerini Türkçe olarak özetle.",
   "Seçili dosya veya fonksiyon için Türkçe açıklamalar, docstring ve yorum satırları ekle.": "Seçili dosya veya fonksiyon için Türkçe açıklamalar, docstring ve yorum satırları ekle.",
-  "Paylaştığım İngilizce hata kaydını analiz et ve çözüm adımlarını Türkçe olarak açıkla.": "Paylaştığım İngilizce hata kaydını analiz et ve çözüm adımlarını Türkçe olarak açıkla."
+  "Paylaştığım İngilizce hata kaydını analiz et ve çözüm adımlarını Türkçe olarak açıkla.": "Paylaştığım İngilizce hata kaydını analiz et ve çözüm adımlarını Türkçe olarak açıkla.",
+  "Netlify platform skills — functions, edge functions, blobs, database, identity, image CDN, forms, config, CLI, frameworks, caching, AI gateway, and deployment — plus the official Netlify MCP server.": "Netlify platformu becerileri — işlevler, uç işlevler (edge functions), nesne depolama (blobs), veritabanı, kimlik doğrulama, görsel CDN, formlar, yapılandırma, CLI, çatılar, önbellekleme, AI Gateway ve dağıtım — ayrıca resmî Netlify MCP sunucusu."
 }

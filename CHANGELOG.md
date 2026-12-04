@@ -1,5 +1,15 @@
 # Değişiklik Günlüğü (*Changelog*)
 
+## [1.3.2] - 2026-12-04
+
+### Eklenenler ve İyileştirmeler
+- **Antigravity Desktop v2.38.0 Uyumluluğu (`src/patcher.js`, `test/patcher-and-archive.test.js`):** v2.38.0'da `dist/menu.js` içine eklenen `configureEditMenu` işlevinin Türkçeleştirilmiş `Düzenle` menüsünü de tanıması için koruma eklendi; arşiv testleri sabit `2.37.0` yerine sürüm bağımsız doğrulamaya geçirildi ve `configureEditMenu` birim testi eklendi.
+- **Yeni Eklenti, Beceri ve Eklenti Pazarı Sözlük Güncellemeleri (`dictionaries/`):**
+  - `plugins.json`: `netlify` eklenti açıklaması eklendi (`37/37` eklenti, 0 eksik).
+  - `marketplace.json`: `LegalQuants` ve `PolicyMate` eklenti açıklamaları ile önerilen 6 istem eklendi (`118/118` eklenti, `337/337` istem, 0 eksik).
+  - `skills.json`: `clickup`, `cloudflare`, `data-agent-kit-plugin` ve `netlify` becerileri eklendi (`378/378` beceri, 0 eksik).
+  - `ui-core.json`: v2.38.0 Bilgisayar Kullanımı (*Computer Use*) sistem tepsisi ve yerleşik tarayıcı çerez/Chrome aktarım metinleri eklendi (`+11` kayıt).
+
 ## [1.3.1] - 2026-12-02
 
 ### Eklenenler ve İyileştirmeler

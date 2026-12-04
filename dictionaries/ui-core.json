@@ -4032,5 +4032,16 @@
   "Unmute Antigravity (Alt+Shift+M)": "Antigravity'nin sesini aç (Alt+Shift+M)",
   "In progress": "Devam ediyor",
   "Not started": "Başlamadı",
-  "Writing": "Yazılıyor"
+  "Writing": "Yazılıyor",
+  "Stop all agents": "Tüm ajanları durdur",
+  "Review in Hub": "Hub'da incele",
+  "Deny & Stop": "Reddet ve Durdur",
+  "Needs confirmation": "Onay gerekiyor",
+  "Needs permission": "İzin gerekiyor",
+  "You're in control": "Kontrol sizde",
+  "Import Chrome Cookies": "Chrome Çerezlerini İçe Aktar",
+  "Import cookies from Chrome": "Chrome'dan çerezleri içe aktar",
+  "Clear cookies": "Çerezleri temizle",
+  "Clear all browsing data": "Tüm tarama verilerini temizle",
+  "Site data": "Site verileri"
 }

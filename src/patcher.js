@@ -188,6 +188,10 @@ function stripPreviousPatches(sources) {
       .replace(
         "const viewMenuItem = appMenu.items?.find((item) => item.label === 'View' || item.label === 'Görünüm');",
         "const viewMenuItem = appMenu.items?.find((item) => item.label === 'View');"
+      )
+      .replace(
+        "const editSubmenu = appMenu.items?.find((item) => item.label === 'Edit' || item.label === 'Düzenle')?.submenu;",
+        "const editSubmenu = appMenu.items?.find((item) => item.label === 'Edit')?.submenu;"
       );
     next.set('dist/menu.js', menu);
   }
@@ -264,10 +268,14 @@ ${MENU_END_MARKER}`;
     "const submenuItem = appMenu.items.find((item) => item.label === submenuLabel || item.label === ({'File':'Dosya','Help':'Yardım','View':'Görünüm','Window':'Pencere','Edit':'Düzenle'}[submenuLabel] || submenuLabel));"
   );
 
-  // `configureViewZoomMenu` çağrıldığında View menüsü Türkçeleşmişse yine bulabilsin.
+  // `configureViewZoomMenu` ve `configureEditMenu` (v2.38.0+) çağrıldığında menüler Türkçeleşmişse yine bulabilsin.
   out = out.replace(
     "const viewMenuItem = appMenu.items?.find((item) => item.label === 'View');",
     "const viewMenuItem = appMenu.items?.find((item) => item.label === 'View' || item.label === 'Görünüm');"
+  );
+  out = out.replace(
+    "const editSubmenu = appMenu.items?.find((item) => item.label === 'Edit')?.submenu;",
+    "const editSubmenu = appMenu.items?.find((item) => item.label === 'Edit' || item.label === 'Düzenle')?.submenu;"
   );
 
   out = out.replace(

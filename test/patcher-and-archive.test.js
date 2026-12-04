@@ -1,5 +1,5 @@
 /**
- * Gerçek temiz v2.37.0 yedeği ve mevcut canlı yamalı app.asar dosyasının
+ * Gerçek temiz app.asar yedeği (v2.37.0+) ve mevcut canlı yamalı app.asar dosyasının
  * geçici kopyaları üzerinde yamalama, tekrar yamalama, eski yama devralma ve geri alma testleri.
  * CANLI app.asar DOSYASINA ASLA YAZMAZ.
  */
@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { patchDesktopApp, restoreDesktopApp, isDesktopPatched } = require('../src/patcher');
+const { patchDesktopApp, restoreDesktopApp, isDesktopPatched, transformDesktopSources } = require('../src/patcher');
 const { isArchivePatched } = require('../src/archive');
 const { getArchivePath, getBackupDir } = require('../src/paths');
 
@@ -33,7 +33,7 @@ function linkUnpackedIfPresent(resDir, liveArchive) {
   return null;
 }
 
-test('Temiz v2.37.0 app.asar kopyası yamalanabilmeli, tekrar yamalanabilmeli ve birebir geri alınabilmelidir', async (t) => {
+test('Temiz app.asar yedeği kopyası yamalanabilmeli, tekrar yamalanabilmeli ve birebir geri alınabilmelidir', async (t) => {
   const cleanBackup = await findCleanBackupArchive();
   if (!cleanBackup) {
     t.skip('Temiz yedek arşivi bulunamadı');
@@ -64,7 +64,8 @@ test('Temiz v2.37.0 app.asar kopyası yamalanabilmeli, tekrar yamalanabilmeli ve
     // 2. İlk yamalama
     const first = await patchDesktopApp({ archivePath: tmpArchive, backupDir: bakDir });
     assert.equal(first.success, true, first.reason);
-    assert.equal(first.version, '2.37.0');
+    assert.match(first.version, /^\d+\.\d+\.\d+/);
+    assert.equal(first.version, dry.version);
     const state1 = await isDesktopPatched({ archivePath: tmpArchive });
     assert.equal(state1.patched, true);
     assert.equal(state1.mode, 'antigravity-tr-pack');
@@ -115,4 +116,28 @@ test('Mevcut antigravity-tr ile yamalı canlı app.asar kopyası temizce devral�
     if (tmpUnpackedLink && fs.existsSync(tmpUnpackedLink)) fs.unlinkSync(tmpUnpackedLink);
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
+});
+
+test('v2.38.0+ menu.js içindeki configureEditMenu Türkçeleştirilmiş Düzenle menüsünü de tanımalıdır', () => {
+  const sampleMenu = [
+    '"use strict";',
+    'function configureEditMenu(appMenu) {',
+    "  const editSubmenu = appMenu.items?.find((item) => item.label === 'Edit')?.submenu;",
+    '  return editSubmenu;',
+    '}',
+    'function init(menu) {',
+    '  electron_1.Menu.setApplicationMenu(menu);',
+    '}'
+  ].join('\n');
+  const sources = new Map([
+    ['dist/menu.js', sampleMenu],
+    ['dist/preload.js', '"use strict";\n// preload\n']
+  ]);
+
+  const patchedOnce = transformDesktopSources(sources);
+  const patchedMenu = patchedOnce.get('dist/menu.js');
+  assert.ok(patchedMenu.includes("item.label === 'Edit' || item.label === 'Düzenle'"));
+
+  const patchedTwice = transformDesktopSources(patchedOnce);
+  assert.equal(patchedTwice.get('dist/menu.js'), patchedMenu, 'menu.js ikinci yamalamada özdeş kalmalıdır');
 });
