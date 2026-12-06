@@ -112,6 +112,7 @@ async function main() {
       console.log(`  - Yerleşik beceri  : ${report.totals.builtinSkills}`);
       console.log(`  - Kullanıcı beceri : ${report.totals.userSkills}`);
       console.log(`Eklenti ajanları     : ${report.covered.agents}/${report.totals.agents} (eksik: ${report.missingCount.agents})`);
+      console.log(`Eklenti kuralları    : ${report.covered.rules}/${report.totals.rules} (eksik: ${report.missingCount.rules})`);
       console.log(`Yerleşik / komutları : ${report.covered.slashCommands}/${report.totals.slashCommands} (eksik: ${report.missingCount.slashCommands})`);
       console.log(`Eklenti README (A2)  : ${report.covered.readmes}/${report.totals.readmes} (Aşama 2 bekleyen: ${report.phase2Pending.readmes})`);
       console.log(`Eklenti Pazarı (kat.): ${report.covered.marketplacePlugins}/${report.totals.marketplacePlugins} açıklama (eksik: ${report.missingCount.marketplacePlugins}), ${report.covered.marketplacePrompts}/${report.totals.marketplacePrompts} istem (eksik: ${report.missingCount.marketplacePrompts})`);
@@ -121,6 +122,7 @@ async function main() {
       report.missingCount.suggestedPrompts > 0 ||
       report.missingCount.skills > 0 ||
       report.missingCount.agents > 0 ||
+      report.missingCount.rules > 0 ||
       report.missingCount.slashCommands > 0 ||
       report.missingCount.unparseableSkills > 0 ||
       report.missingCount.marketplacePlugins > 0 ||

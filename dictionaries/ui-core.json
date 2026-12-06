@@ -4043,5 +4043,15 @@
   "Import cookies from Chrome": "Chrome'dan çerezleri içe aktar",
   "Clear cookies": "Çerezleri temizle",
   "Clear all browsing data": "Tüm tarama verilerini temizle",
-  "Site data": "Site verileri"
+  "Site data": "Site verileri",
+  "No rules found": "Kural bulunamadı",
+  "Always On": "Her Zaman Açık",
+  "Model Decision": "Model Kararı",
+  "Model decision": "Model kararı",
+  "Global rule": "Genel kural",
+  "Workspace rule": "Çalışma alanı kuralı",
+  "Plugin rule": "Eklenti kuralı",
+  "Project rule": "Proje kuralı",
+  "MCP Resources": "MCP Kaynakları",
+  "Science Visualization Priority Rules": "Bilimsel Görselleştirme Öncelik Kuralları"
 }

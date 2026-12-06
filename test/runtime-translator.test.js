@@ -265,3 +265,34 @@ test('Geliştirici modu toplayıcı sonradan açıldığında odak yenilemesinde
   );
   dom.window.close();
 });
+
+test('@rules menüsündeki eklenti kural açıklamaları ve etiketleri çevrilmelidir', async () => {
+  const dom = await mountDom(`<!DOCTYPE html><html><body>
+    <div contenteditable="true" id="editor">
+      <div role="listbox" aria-label="Mentions" data-mention-menu="">
+        <div role="option">
+          <span data-testid="menu-option-label">workers.md</span>
+          <span data-testid="menu-option-description"><span>Guidance for writing, reviewing, or configuring Cloudflare Workers and applications deployed to Workers.</span></span>
+          <span data-testid="menu-option-trailing-label">Model Decision</span>
+        </div>
+        <div role="option">
+          <span data-testid="menu-option-label">mujoco_asset_standards.md</span>
+          <span data-testid="menu-option-description"><span>Authoritative standards and best practices for constructing, <span data-testid="fuzzy-match-highlight">normalizing</span>, and validating MuJoCo 3D assets (MJCF XML and MjSpec). Use only when the user explicitly names MuJoCo, MJCF, .mjz, or MjSpec/mjSpec while building, importing, editing, or reviewing rigid and articulated objects, containers, tools, furniture, mechanisms, collision geometry, materials, affordance sites, or physical parameters in MuJoCo. Don't use for non-MuJoCo 3D assets or STEP/SDF/URDF/OpenUSD/USDZ/GLB/CAD-to-XML converters, furniture/ergonomics linters, or generic Blender scripts where MuJoCo is not explicitly named.</span></span>
+        </div>
+        <div role="option">
+          <span data-testid="menu-option-label">flutter-hot-reload.md</span>
+          <span data-testid="menu-option-description"><span>Proactively connect to running Dart/Flutter apps and trigger hot reload or hot restart upon editing .dart files under lib/.</span></span>
+        </div>
+      </div>
+    </div>
+  </body></html>`);
+
+  const doc = dom.window.document;
+  const descs = doc.querySelectorAll('[data-testid="menu-option-description"]');
+  assert.ok(descs[0].textContent.includes('Cloudflare Workers'), `workers.md açıklaması çevrilmeli: ${descs[0].textContent}`);
+  assert.ok(descs[0].textContent.includes('rehberi'), `workers.md Türkçe olmalı: ${descs[0].textContent}`);
+  assert.ok(descs[1].textContent.includes('MuJoCo 3B varlıklarını'), `Vurgulu uzun kural açıklaması çevrilmeli: ${descs[1].textContent}`);
+  assert.ok(descs[2].textContent.includes('proaktif olarak bağlanır'), `flutter-hot-reload.md açıklaması çevrilmeli: ${descs[2].textContent}`);
+  assert.equal(doc.querySelector('[data-testid="menu-option-trailing-label"]').textContent, 'Model Kararı');
+  dom.window.close();
+});

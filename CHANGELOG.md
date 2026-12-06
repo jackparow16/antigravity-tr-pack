@@ -1,5 +1,11 @@
 # Değişiklik Günlüğü (*Changelog*)
 
+## [1.3.3] - 2026-12-06
+
+### Eklenenler ve İyileştirmeler
+- **`@rules` Menüsü Eklenti Kural Açıklamaları (`dictionaries/skills.json`, `dictionaries/ui-core.json`):** `@` ile bağlanılan kurallar menüsündeki 8 eklenti kuralı (`cloudflare/workers.md`, `firebase/remote-env-auth.md`, `flutter/flutter-hot-reload.md`, `google-cloud-developer/google-cloud-discovery.md`, `google-cloud-developer/remote-env-auth.md`, `robotics/mujoco_asset_standards.md`, `robotics/mujoco_studio_workflow.md`, `robotics/physical_robot_safety.md`) ile kural menüsü/tetikleyici etiketleri (`Always On`, `Model Decision`, `Model decision`, `No rules found`, `Global rule`, `Workspace rule`, `Plugin rule`, `Project rule`, `MCP Resources`, `Science Visualization Priority Rules`) Türkçeleştirildi.
+- **Kural Denetim Kapsamı (`src/audit.js`, `bin/antigravity-tr-pack.js`):** Kurulu eklentilerdeki `rules/*.md` açıklamaları otomatik denetim (`audit`) kapsamına alındı (zaten Türkçe yazılmış kural açıklamaları otomatik olarak kapsanan sayılır).
+
 ## [1.3.2] - 2026-12-04
 
 ### Eklenenler ve İyileştirmeler

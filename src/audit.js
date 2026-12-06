@@ -120,6 +120,7 @@ function collectEntriesFromRoot(rootDir, sourceKind) {
     suggestedPrompts: [],
     skills: [],
     agents: [],
+    rules: [],
     readmes: []
   };
   if (!rootDir || !fs.existsSync(rootDir)) return entries;
@@ -175,6 +176,19 @@ function collectEntriesFromRoot(rootDir, sourceKind) {
           const desc = typeof fm.description === 'string' ? fm.description.trim() : '';
           if (desc) {
             entries.agents.push({
+              sourceKind,
+              plugin: relPath.split('/')[0],
+              name: fm.name || item.name.replace(/\.md$/, ''),
+              file: relPath,
+              text: desc
+            });
+          }
+        } else if (sourceKind === 'plugin' && (relPath.includes('/rules/') || relPath.startsWith('rules/')) && item.name.endsWith('.md')) {
+          const raw = fs.readFileSync(fullPath, 'utf8');
+          const fm = parseSkillFrontmatter(raw);
+          const desc = typeof fm.description === 'string' ? fm.description.trim() : '';
+          if (desc) {
+            entries.rules.push({
               sourceKind,
               plugin: relPath.split('/')[0],
               name: fm.name || item.name.replace(/\.md$/, ''),
@@ -253,12 +267,14 @@ function auditTranslations(options = {}) {
 
   const allSkills = [...pluginScan.skills, ...builtinScan.skills, ...userScan.skills];
   const allAgents = [...pluginScan.agents];
+  const allRules = [...pluginScan.rules];
 
   const missing = {
     plugins: [],
     suggestedPrompts: [],
     skills: [],
     agents: [],
+    rules: [],
     slashCommands: [],
     unparseableSkills: [],
     marketplacePlugins: [],
@@ -323,6 +339,15 @@ function auditTranslations(options = {}) {
     }
   }
 
+  let translatedRules = 0;
+  for (const item of allRules) {
+    if (lookupTranslation(loaded, item.text) !== null || /[çğıöşüÇĞİÖŞÜ]/.test(item.text)) {
+      translatedRules++;
+    } else {
+      missing.rules.push({ ...item, normalized: normalizeKey(item.text) });
+    }
+  }
+
   let translatedSlashCommands = 0;
   for (const item of BUILTIN_SLASH_DESCRIPTIONS) {
     if (lookupTranslation(loaded, item.text) !== null) {
@@ -353,6 +378,7 @@ function auditTranslations(options = {}) {
       builtinSkills: builtinScan.skills.length,
       userSkills: userScan.skills.length,
       agents: allAgents.length,
+      rules: allRules.length,
       slashCommands: BUILTIN_SLASH_DESCRIPTIONS.length,
       readmes: pluginScan.readmes.length,
       marketplacePlugins: mpScan.plugins.length,
@@ -363,6 +389,7 @@ function auditTranslations(options = {}) {
       suggestedPrompts: translatedPrompts,
       skills: translatedSkills,
       agents: translatedAgents,
+      rules: translatedRules,
       slashCommands: translatedSlashCommands,
       readmes: readmeCovered.length,
       marketplacePlugins: translatedMpPlugins,
@@ -373,6 +400,7 @@ function auditTranslations(options = {}) {
       suggestedPrompts: missing.suggestedPrompts.length,
       skills: missing.skills.length,
       agents: missing.agents.length,
+      rules: missing.rules.length,
       slashCommands: missing.slashCommands.length,
       unparseableSkills: missing.unparseableSkills.length,
       marketplacePlugins: missing.marketplacePlugins.length,
