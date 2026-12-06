@@ -296,3 +296,43 @@ test('@rules menüsündeki eklenti kural açıklamaları ve etiketleri çevrilme
   assert.equal(doc.querySelector('[data-testid="menu-option-trailing-label"]').textContent, 'Model Kararı');
   dom.window.close();
 });
+
+test('@rules menüsündeki ham Markdown kural gövde önizlemeleri (tam metin ve kesilmiş) çevrilmelidir', async () => {
+  const dom = await mountDom(`<!DOCTYPE html><html><body>
+    <div contenteditable="true" id="editor">
+      <div role="listbox" aria-label="Mentions" data-mention-menu="">
+        <div role="option">
+          <span data-testid="menu-option-label">remote-env-auth.md</span>
+          <span data-testid="menu-option-description"><span># Remote Guidance for Firebase Environment Auth On headless remote sessions (Linux containers with no local browser for OAuth callbacks and no separate interactive user terminal), prefer environment-variable authentication.</span></span>
+        </div>
+        <div role="option">
+          <span data-testid="menu-option-label">mujoco_asset_standards.md</span>
+          <span data-testid="menu-option-description"><span>&lt;!-- disableFinding(LINK_RELATIVE_G3DOC) --&gt; # MuJoCo Asset Construction &amp; Best Practices &gt; [!IMPORTANT] &gt; &gt; **Context-Window Router**</span></span>
+        </div>
+        <div role="option">
+          <span data-testid="menu-option-label">workers.md</span>
+          <span data-testid="menu-option-description"><span># Cloudflare Workers Your knowledge of Cloudflare Workers APIs, types, and configuration may...</span></span>
+        </div>
+        <div role="option">
+          <span data-testid="menu-option-label">AGENTS.md</span>
+          <span data-testid="menu-option-description"><span># Science Visualization Priority Rules For any science visualization task, **prefer the interactive s...</span></span>
+        </div>
+        <div role="option">
+          <span data-testid="menu-option-label">flutter-hot-reload.md</span>
+          <span data-testid="menu-option-description"><span># Proactive Flutter Hot Reload Rule Whenever you edit or modify any \`.dart\` file under \`lib/\` in this project: 1. **When to Skip**</span></span>
+        </div>
+      </div>
+    </div>
+    <p id="outside-p"># Cloudflare Workers Your knowledge of Cloudflare Workers APIs, types, and configuration may be outdated. Extra custom paragraph outside menu.</p>
+  </body></html>`);
+
+  const doc = dom.window.document;
+  const descs = doc.querySelectorAll('[data-testid="menu-option-description"]');
+  assert.ok(descs[0].textContent.includes('Firebase Uzak Ortam Kimlik Doğrulama Rehberi'), `Firebase gövde önizlemesi çevrilmeli: ${descs[0].textContent}`);
+  assert.ok(descs[1].textContent.includes('MuJoCo 3B Varlık Oluşturma'), `MuJoCo gövde önizlemesi çevrilmeli: ${descs[1].textContent}`);
+  assert.ok(descs[2].textContent.includes('Cloudflare Workers:'), `Kesilmiş Workers gövdesi çevrilmeli: ${descs[2].textContent}`);
+  assert.ok(descs[3].textContent.includes('Bilimsel Görselleştirme Öncelik Kuralları:'), `Kesilmiş AGENTS.md gövdesi çevrilmeli: ${descs[3].textContent}`);
+  assert.ok(descs[4].textContent.includes('Proaktif Flutter Hot Reload Kuralı:'), `Flutter gövdesi çevrilmeli: ${descs[4].textContent}`);
+  assert.ok(doc.getElementById('outside-p').textContent.includes('Extra custom paragraph outside menu.'), 'Menü dışındaki uzun paragraflar kural önekiyle ezilmemelidir');
+  dom.window.close();
+});

@@ -187,13 +187,16 @@ function collectEntriesFromRoot(rootDir, sourceKind) {
           const raw = fs.readFileSync(fullPath, 'utf8');
           const fm = parseSkillFrontmatter(raw);
           const desc = typeof fm.description === 'string' ? fm.description.trim() : '';
-          if (desc) {
+          const cleanBody = raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/^---\n[\s\S]*?\n---(?:\n|$)/, '').trim().replace(/\s+/g, ' ');
+          const bodyPreview = cleanBody.slice(0, 180);
+          if (desc || bodyPreview) {
             entries.rules.push({
               sourceKind,
               plugin: relPath.split('/')[0],
               name: fm.name || item.name.replace(/\.md$/, ''),
               file: relPath,
-              text: desc
+              text: desc,
+              bodyPreview
             });
           }
         } else if (item.name === 'README.md' && sourceKind === 'plugin' && relPath.split('/').length === 2) {
@@ -339,12 +342,23 @@ function auditTranslations(options = {}) {
     }
   }
 
+  const mergedKeys = Object.keys(loaded.normalizedIndex || {});
+  const hasPrefixCoverage = (preview) => {
+    if (!preview) return true;
+    const norm = normalizeKey(preview);
+    if (/[çğıöşüÇĞİÖŞÜ]/.test(norm)) return true;
+    if (lookupTranslation(loaded, norm) !== null) return true;
+    return mergedKeys.some(k => k.length >= 40 && (norm.startsWith(k) || k.startsWith(norm)));
+  };
+
   let translatedRules = 0;
   for (const item of allRules) {
-    if (lookupTranslation(loaded, item.text) !== null || /[çğıöşüÇĞİÖŞÜ]/.test(item.text)) {
+    const descOk = !item.text || lookupTranslation(loaded, item.text) !== null || /[çğıöşüÇĞİÖŞÜ]/.test(item.text);
+    const bodyOk = hasPrefixCoverage(item.bodyPreview);
+    if (descOk && bodyOk) {
       translatedRules++;
     } else {
-      missing.rules.push({ ...item, normalized: normalizeKey(item.text) });
+      missing.rules.push({ ...item, normalized: normalizeKey(item.bodyPreview || item.text) });
     }
   }
 

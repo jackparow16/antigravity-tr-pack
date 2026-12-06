@@ -70,7 +70,7 @@ function buildPreloadTranslatorScript({
     if (dotIdx >= 18) return tr.slice(0, dotIdx + 1);
     return tr;
   }
-  function lookupPrefixTranslation(normText) {
+  function lookupPrefixTranslation(normText, allowKeyPrefix) {
     if (typeof normText !== 'string' || normText.length < 24) return null;
     const truncated = /(?:\\.{3}|…)$/.test(normText);
     if (truncated) {
@@ -79,7 +79,9 @@ function buildPreloadTranslatorScript({
       const bucket = prefixBuckets.get(stem.slice(0, 24));
       if (!bucket) return null;
       for (let i = 0; i < bucket.length; i++) {
-        if (bucket[i][0].startsWith(stem)) return bucket[i][1];
+        const key = bucket[i][0];
+        if (key.startsWith(stem)) return bucket[i][1];
+        if (allowKeyPrefix && key.length >= 40 && stem.startsWith(key)) return bucket[i][1];
       }
       return null;
     }
@@ -90,6 +92,9 @@ function buildPreloadTranslatorScript({
         const key = bucket[i][0];
         if (key.startsWith(normText + ' ') || key.startsWith(normText + '\\n')) {
           return firstTurkishSentence(bucket[i][1]);
+        }
+        if (allowKeyPrefix && key.length >= 40 && normText.startsWith(key)) {
+          return bucket[i][1];
         }
       }
     }
@@ -361,7 +366,7 @@ function buildPreloadTranslatorScript({
     const combined = raw.trim().replace(/\\s+/g, ' ');
     if (!combined) return false;
     let translated = lookupFrom(dictionary, normalizedDict, combined);
-    if (translated === null) translated = lookupPrefixTranslation(combined);
+    if (translated === null) translated = lookupPrefixTranslation(combined, true);
     if (translated === null) {
       const dyn = translateDynamic(combined);
       if (dyn !== combined) translated = dyn;
@@ -441,7 +446,8 @@ function buildPreloadTranslatorScript({
     } else {
       translated = lookupFrom(dictionary, normalizedDict, normalized);
       if (translated === null) {
-        translated = lookupPrefixTranslation(normalized);
+        const isMenuContext = Boolean(parent.closest && parent.closest('[data-mention-menu],[role="listbox"],[role="option"]'));
+        translated = lookupPrefixTranslation(normalized, isMenuContext);
       }
       if (translated === null) {
         const dyn = translateDynamic(normalized);

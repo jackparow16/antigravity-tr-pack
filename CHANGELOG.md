@@ -1,5 +1,12 @@
 # Değişiklik Günlüğü (*Changelog*)
 
+## [1.3.4] - 2026-12-06
+
+### Eklenenler ve İyileştirmeler
+- **Çift Yönlü Menü Önek Eşleştirici (`src/runtime-translator.js`):** `@rules` menüsünün YAML `description` yerine Markdown dosya gövdesini (`# Başlık ...`) göstermesi nedeniyle `lookupPrefixTranslation` fonksiyonuna menü bağlamında (`[data-testid="menu-option-description"]`, `[data-mention-menu]`, `[role="listbox"]`) 40+ karakterlik anahtar önekiyle uzun gövde eşleştirme (`normText.startsWith(key)`) desteği eklendi; menü dışındaki uzun metinler korundu.
+- **10 Eklenti Kuralının Markdown Gövde Önizlemeleri (`dictionaries/skills.json`):** `cloudflare/workers.md`, `firebase/remote-env-auth.md`, `flutter/flutter-hot-reload.md`, `google-cloud-developer/google-cloud-discovery.md`, `google-cloud-developer/remote-env-auth.md`, `google-home-developer/AGENTS.md`, `robotics/mujoco_asset_standards.md`, `robotics/mujoco_studio_workflow.md`, `robotics/physical_robot_safety.md` ve `structural-biology/AGENTS.md` kural gövde başlangıçları eklendi.
+- **Gövde Önizlemeli Kural Denetimi (`src/audit.js`):** Frontmatter'sız `AGENTS.md` kuralları dâhil tüm `rules/*.md` dosyalarının gövde önizlemeleri de `audit` kapsamına alındı (`11/11` eklenti kuralı, eksik: `0`).
+
 ## [1.3.3] - 2026-12-06
 
 ### Eklenenler ve İyileştirmeler
