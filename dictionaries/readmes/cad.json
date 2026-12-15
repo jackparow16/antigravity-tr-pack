@@ -1,0 +1,10 @@
+{
+  "CAD and Simulation": "CAD ve Benzetim",
+  "Full-stack physical engineering in Antigravity": "Antigravity içinde uçtan uca fiziksel mühendislik",
+  "Examples": "Örnekler",
+  "Example prompts": "Örnek istemler",
+  "Interactive 3D, 2D & waveform viewport": "Etkileşimli 3B, 2B ve dalga biçimi görünüm penceresi",
+  "Supported engineering workflows": "Desteklenen mühendislik iş akışları",
+  "The [[0]] plugin connects your Antigravity agent directly to real 3D mechanical CAD, PCB and schematic workflows, FEA/CFD/thermal and SPICE simulation, standard hardware part sourcing, and an offline interactive 3D/2D/waveform viewer.": "[[0]] eklentisi, Antigravity ajanınızı doğrudan gerçek 3B mekanik CAD, PCB ve şematik iş akışlarına, FEA/CFD/termal ve SPICE benzetimlerine, standart donanım parça tedarikine ve çevrimdışı etkileşimli 3B/2B/dalga biçimi görüntüleyicisine bağlar.",
+  "Every part, assembly, circuit, and simulation is backed by [[0]] — never fabricated numbers or hand-waved approximations. Start immediately on Linux, macOS, or Windows with zero commercial licenses, or pair with your existing licensed desktop and cloud CAD/ECAD/CAE suites when you need native enterprise workflows.": "Her parça, montaj, devre ve benzetim [[0]] tarafından desteklenir — asla uydurulmuş sayılar veya tahminî yaklaşımlar kullanılmaz. Linux, macOS veya Windows üzerinde ticari lisans olmadan hemen başlayın ya da yerel kurumsal iş akışları gerektiğinde mevcut lisanslı masaüstü ve bulut CAD/ECAD/CAE paketlerinizle eşleştirin."
+}

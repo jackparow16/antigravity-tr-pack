@@ -141,3 +141,45 @@ test('v2.38.0+ menu.js içindeki configureEditMenu Türkçeleştirilmiş Düzenl
   const patchedTwice = transformDesktopSources(patchedOnce);
   assert.equal(patchedTwice.get('dist/menu.js'), patchedMenu, 'menu.js ikinci yamalamada özdeş kalmalıdır');
 });
+
+test('v2.39.0+ tray.js içindeki formatRunningAgentsLabel girintiden bağımsız Türkçeleştirilmelidir', () => {
+  const sampleTray = [
+    '"use strict";',
+    'function formatRunningAgentsLabel(count) {',
+    "    return ((count > 0 ? `${count}` : 'No') +",
+    "        ' agent' +",
+    "        (count === 1 ? '' : 's') +",
+    "        ' running');",
+    '}'
+  ].join('\n');
+  const sources = new Map([
+    ['dist/tray.js', sampleTray],
+    ['dist/preload.js', '"use strict";\n// preload\n']
+  ]);
+
+  const patched = transformDesktopSources(sources);
+  const patchedTray = patched.get('dist/tray.js');
+  assert.ok(patchedTray.includes("(count > 0 ? `${count} ajan çalışıyor` : 'Çalışan ajan yok')"));
+  assert.equal(patchedTray.includes("' running'"), false);
+});
+
+test('v2.40.0+ customWindowControls.js içindeki pencere düğme etiketleri Türkçeleştirilmelidir', () => {
+  const sampleControls = [
+    '"use strict";',
+    'const WINDOW_CONTROL_LABELS = {',
+    "    minimize: 'Minimize',",
+    "    maximize: 'Maximize',",
+    "    close: 'Close',",
+    '};'
+  ].join('\n');
+  const sources = new Map([
+    ['dist/customWindowControls.js', sampleControls],
+    ['dist/preload.js', '"use strict";\n// preload\n']
+  ]);
+
+  const patched = transformDesktopSources(sources);
+  const out = patched.get('dist/customWindowControls.js');
+  assert.ok(out.includes("minimize: 'Simge Durumuna Küçült'"));
+  assert.ok(out.includes("maximize: 'Ekranı Kapla'"));
+  assert.ok(out.includes("close: 'Kapat'"));
+});

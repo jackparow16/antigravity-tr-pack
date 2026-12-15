@@ -404,16 +404,18 @@ function transformDesktopSources(inputSources, options = {}) {
     );
   }
 
-  // 2. dist/loadingOverlay.js (hem v2.37.0 pencere düğmeleri hem varsa eski yükleme metni)
-  if (sources.has('dist/loadingOverlay.js')) {
-    sources.set(
-      'dist/loadingOverlay.js',
-      sources.get('dist/loadingOverlay.js')
-        .replace("minimize: 'Minimize'", "minimize: 'Simge Durumuna Küçült'")
-        .replace("maximize: 'Maximize'", "maximize: 'Ekranı Kapla'")
-        .replace("close: 'Close'", "close: 'Kapat'")
-        .replace('Loading Antigravity', 'Antigravity Yükleniyor...')
-    );
+  // 2. dist/loadingOverlay.js ve dist/customWindowControls.js (v2.40.0+ pencere düğmeleri)
+  for (const winCtrlFile of ['dist/loadingOverlay.js', 'dist/customWindowControls.js']) {
+    if (sources.has(winCtrlFile)) {
+      sources.set(
+        winCtrlFile,
+        sources.get(winCtrlFile)
+          .replace("minimize: 'Minimize'", "minimize: 'Simge Durumuna Küçült'")
+          .replace("maximize: 'Maximize'", "maximize: 'Ekranı Kapla'")
+          .replace("close: 'Close'", "close: 'Kapat'")
+          .replace('Loading Antigravity', 'Antigravity Yükleniyor...')
+      );
+    }
   }
 
   // 3. dist/provisionSplash.js
@@ -432,7 +434,7 @@ function transformDesktopSources(inputSources, options = {}) {
         .replace('No agents running', 'Çalışan ajan yok')
         .replace(/'Quit'/g, "'Çıkış'")
         .replace(
-          "(count > 0 ? `${count}` : 'No') +\n                    ' agent' +\n                    (count === 1 ? '' : 's') +\n                    ' running'",
+          /\(count > 0 \? `\$\{count\}` : 'No'\)\s*\+\s*' agent'\s*\+\s*\(count === 1 \? '' : 's'\)\s*\+\s*' running'/g,
           "(count > 0 ? `${count} ajan çalışıyor` : 'Çalışan ajan yok')"
         )
     );
@@ -549,6 +551,7 @@ async function patchDesktopApp(options = {}) {
 
     const candidateFiles = [
       'dist/loadingOverlay.js',
+      'dist/customWindowControls.js',
       'dist/provisionSplash.js',
       'dist/tray.js',
       'dist/menu.js',

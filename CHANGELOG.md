@@ -1,5 +1,44 @@
 # Değişiklik Günlüğü (*Changelog*)
 
+## [1.3.9] - 2026-12-15
+
+### Eklenenler ve İyileştirmeler
+- **Graphify Eklenti Kuralı ve README Kapsamı (`dictionaries/`):**
+  - `skills.json`: `graphify/rules/graphify.md` kural açıklaması ve gövde önizlemesi eklendi (`13/13` kural, 0 eksik).
+  - `dictionaries/readmes/graphify.json`: `graphify` eklentisinin README başlıkları, açıklamaları ve araç tablosu çevirileri eklendi (`24/24` README, 0 eksik).
+
+## [1.3.8] - 2026-12-15
+
+### Eklenenler ve İyileştirmeler
+- **Antigravity Desktop v2.41.1 Doğrulaması, Yerleşik Beceriler ve Eklenti Pazarı Güncellemesi (`dictionaries/`):**
+  - `skills.json`: v2.41.1 ile gelen/güncellenen `antigravity-guide`, `document_deliverables` ve `theme` yerleşik becerileri eklendi (`400/400` beceri, 0 eksik).
+  - `marketplace.json`: `graphify` eklentisinin Eklenti Pazarı açıklaması ve 3 önerilen istemi eklendi (`144/144` eklenti, `412/412` istem, 0 eksik); `v2.41.1` arşivinde `app.asar` uyumluluğu doğrulandı.
+
+## [1.3.7] - 2026-12-15
+
+### Eklenenler ve İyileştirmeler
+- **Antigravity Desktop v2.40.1 ve Yeni Eklenti/Beceri/README Kapsamı (`dictionaries/`):**
+  - `skills.json`: `aiven`, `cad`, `gmail` ve `obsidian` eklentilerinin 17 becerisi ile `cad/rules/AGENTS.md` kural önizlemesi eklendi (`398/398` beceri, `12/12` kural, 0 eksik).
+  - `marketplace.json`: 7 yeni Eklenti Pazarı eklenti açıklaması (`ai-puffer`, `comethru`, `remote-desktop-commander`, `subframe`, `tolstoy`, `tripo-3d`, `wixel`) ve 21 önerilen istem eklendi (`143/143` eklenti, `409/409` istem, 0 eksik).
+  - `readmes/cad.json` ve `readmes/gmail.json`: `cad` ve `gmail` eklenti README çevirileri eklendi (`23/23` README, 0 eksik).
+
+## [1.3.6] - 2026-12-13
+
+### Eklenenler ve İyileştirmeler
+- **Antigravity Desktop v2.40.0 Pencere Düğmeleri Uyumluluğu (`src/patcher.js`, `test/patcher-and-archive.test.js`):** v2.40.0'da `dist/loadingOverlay.js` içinden ayrılıp `dist/customWindowControls.js` modülüne taşınan `Minimize`, `Maximize`, `Close` pencere denetimi etiketleri için yama desteği ve birim testi eklendi.
+- **Yeni Eklenti Pazarı ve Arayüz Sözlük Güncellemeleri (`dictionaries/`):**
+  - `skills.json`: v2.40.0 ile güncellenen yerleşik `automation` beceri açıklaması eklendi (`381/381` beceri, 0 eksik).
+  - `marketplace.json`: 6 yeni Eklenti Pazarı eklenti açıklaması (`cad`, `aiven`, `bird`, `firecrawl`, `obsidian`, `solve-eu`) ve 18 önerilen istem eklendi (`135/135` eklenti, `385/385` istem, 0 eksik).
+  - `ui-core.json`: Yeni kenar çubuğu özelleştirme, API anahtarı, sesli sohbet geri bildirimi, bilgisayar kullanımı, tarayıcı çerez aktarımı, banka sıfırlamaları (*Banked Resets*) ve model seçimi arayüz metinleri eklendi.
+
+## [1.3.5] - 2026-12-09
+
+### Eklenenler ve İyileştirmeler
+- **Antigravity Desktop v2.39.0 Sistem Tepsisi Uyumluluğu (`src/patcher.js`, `test/patcher-and-archive.test.js`, `dictionaries/ui-core.json`):** v2.39.0'da `dist/tray.js` içindeki ajan sayacının `formatRunningAgentsLabel` işlevine taşınmasıyla değişen girinti için eşleştirme girinti bağımsız düzenli ifadeye dönüştürüldü, birim testi eklendi ve `Stop all desktop agents` etiketi eklendi.
+- **Yeni Beceri ve Eklenti Pazarı Sözlük Güncellemeleri (`dictionaries/`):**
+  - `skills.json`: `inspect-in-devtools` (`chrome-devtools-plugin`) ve güncellenen `gemini-live-api-dev` (`gemini-api`) beceri açıklamaları eklendi (`379/379` beceri, 0 eksik).
+  - `marketplace.json`: 12 yeni Eklenti Pazarı eklenti açıklaması (`boardwise`, `cortex-appsec`, `directcase-legal-search`, `expo`, `ideals`, `mumo`, `res-ipsa`, `sinch`, `smarter-drafter`, `syntheia`, `vasara`, `whenever`) ve 33 önerilen istem eklendi (`129/129` eklenti, `367/367` istem, 0 eksik).
+
 ## [1.3.4] - 2026-12-06
 
 ### Eklenenler ve İyileştirmeler
