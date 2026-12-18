@@ -478,11 +478,22 @@ function transformDesktopSources(inputSources, options = {}) {
   });
   sources.set('dist/preload.js', sources.get('dist/preload.js').trimEnd() + '\n' + translatorScript + '\n');
 
-  // 8. Diyalog ve pencere başlıkları
-  for (const name of ['deviceChooser.js', 'webauthn.js', 'main.js', 'ipcHandlers.js', 'remote/disconnectedPage.js']) {
+  // 8. Diyalog ve pencere başlıkları (v2.42.0+ webviewBrowser.js pano erişim diyalogu dâhil)
+  for (const name of ['deviceChooser.js', 'webauthn.js', 'main.js', 'ipcHandlers.js', 'remote/disconnectedPage.js', 'webviewBrowser.js']) {
     const key = 'dist/' + name;
     if (sources.has(key)) {
-      sources.set(key, translateDialogLiterals(sources.get(key), DIALOG_PROPERTY_MAP));
+      let src = translateDialogLiterals(sources.get(key), DIALOG_PROPERTY_MAP);
+      if (key === 'dist/webviewBrowser.js') {
+        src = src
+          .replace("buttons: ['Allow', 'Block']", "buttons: ['İzin Ver', 'Engelle']")
+          .replace("title: 'Clipboard access'", "title: 'Pano erişimi'")
+          .replace('message: `${origin} wants to read your clipboard.`', 'message: `${origin} panonuzu okumak istiyor.`')
+          .replace(
+            "detail: 'Only allow clipboard access if you expect this site to paste text or data.'",
+            "detail: 'Yalnızca bu sitenin metin veya veri yapıştırmasını bekliyorsanız pano erişimine izin verin.'"
+          );
+      }
+      sources.set(key, src);
     }
   }
 
@@ -561,6 +572,7 @@ async function patchDesktopApp(options = {}) {
       'dist/updater.js',
       'dist/deviceChooser.js',
       'dist/webauthn.js',
+      'dist/webviewBrowser.js',
       'dist/remote/disconnectedPage.js'
     ];
 

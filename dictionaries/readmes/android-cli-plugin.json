@@ -57,5 +57,6 @@
   "Running on a device": "Bir cihazda çalıştırma",
   "\"Run my app on a Samsung Galaxy Ultra device.\"": "\"Uygulamamı bir Samsung Galaxy Ultra cihazında çalıştır.\"",
   "Testing & Play readiness": "Test ve Play hazırlığı",
-  "\"Test my app and make sure that it's ready to publish to Google Play.\"": "\"Uygulamamı test et ve Google Play'de yayımlanmaya hazır olduğundan emin ol.\""
+  "\"Test my app and make sure that it's ready to publish to Google Play.\"": "\"Uygulamamı test et ve Google Play'de yayımlanmaya hazır olduğundan emin ol.\"",
+  "[!NOTE] The skill installed by running this command isn't removed if the Android plugin for Antigravity is uninstalled.": "[!NOTE] Antigravity için Android eklentisi kaldırılsa bile bu komut çalıştırılarak kurulan beceri silinmez."
 }

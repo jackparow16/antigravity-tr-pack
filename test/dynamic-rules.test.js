@@ -30,6 +30,52 @@ test('Ajan etkinlikleri, süreler, kotalar ve karşılama metinleri çevrilmelid
   assert.equal(translateDynamic('Uploaded Media (Today 2:51 PM)'), 'Yüklenen Medya (Bugün 2:51 PM)');
 });
 
+test('v1.4.0 ICU çoğul ve sık görülen i18n şablonları doğru çevrilmelidir', () => {
+  assert.equal(translateDynamic('3 tools disabled'), '3 araç devre dışı');
+  assert.equal(translateDynamic('2 tools excluded'), '2 araç hariç tutuldu');
+  assert.equal(translateDynamic('4 items selected'), '4 öğe seçildi');
+  assert.equal(translateDynamic('2 hidden hosts'), '2 gizli ana bilgisayar');
+  assert.equal(translateDynamic('(3 subagents)'), '(3 alt ajan)');
+  assert.equal(translateDynamic('Show 5 more'), '5 tane daha göster');
+  assert.equal(translateDynamic('2 banked resets available'), '2 birikmiş sıfırlama kullanılabilir');
+  assert.equal(translateDynamic('No settings match “theme”'), '“theme” ile eşleşen ayar bulunamadı');
+  assert.equal(translateDynamic('Mute mic (Ctrl+M)'), 'Mikrofonu kapat (Ctrl+M)');
+  assert.equal(translateDynamic('Choose model for Plan'), 'Plan için model seç');
+  assert.equal(translateDynamic('Import cookies from Chrome (Default)'), 'Chrome’dan çerezleri içe aktar (Default)');
+  assert.equal(
+    translateDynamic('The MCP server "dak-kc" from plugin "data-agent-kit-plugin" failed to start.'),
+    '"data-agent-kit-plugin" eklentisindeki "dak-kc" MCP sunucusu başlatılamadı.'
+  );
+  assert.equal(
+    translateDynamic('The MCP server "matlab" failed to start.'),
+    '"matlab" MCP sunucusu başlatılamadı.'
+  );
+  assert.equal(translateDynamic('6/6 steps'), '6/6 adım');
+  assert.equal(translateDynamic('30s timer'), '30 sn zamanlayıcı');
+  assert.equal(translateDynamic('28s left'), '28 sn kaldı');
+  assert.equal(translateDynamic('Waiting for 30s timer, 22s left'), '30 sn zamanlayıcı bekleniyor, 22 sn kaldı');
+  assert.equal(translateDynamic('Explored, ran command'), 'İncelendi, komut çalıştırıldı');
+  assert.equal(translateDynamic('Message from Alt Ajan (self)'), 'Alt Ajan (self) tarafından mesaj');
+  assert.equal(translateDynamic('Conversation: Test'), 'Konuşma: Test');
+  assert.equal(translateDynamic('Uploaded Media 0 (Today 2:26 PM)'), 'Yüklenen Medya 0 (Bugün 2:26 PM)');
+});
+
+test('v1.4.2 MCP sunucu ve eklenti şablon kuralları doğru çevrilmelidir', () => {
+  assert.equal(translateDynamic('MCP error: connection refused'), 'MCP hatası: connection refused');
+  assert.equal(
+    translateDynamic('MCP server graphify requires authentication: sign in to "graphify" in the Accounts section of plugin "Graphify"'),
+    'graphify MCP sunucusu kimlik doğrulaması gerektiriyor: "Graphify" eklentisinin Hesaplar bölümünden "graphify" hesabıyla oturum açın'
+  );
+  assert.equal(translateDynamic('MCP server notion requires authentication'), 'notion MCP sunucusu kimlik doğrulaması gerektiriyor');
+  assert.equal(translateDynamic('No MCP servers found for "kicad"'), '“kicad” için MCP sunucusu bulunamadı');
+  assert.equal(translateDynamic('Updated 3 plugins'), '3 eklenti güncellendi');
+  assert.equal(translateDynamic('Plugin installed: Graphify'), 'Eklenti kuruldu: Graphify');
+  assert.equal(translateDynamic('Plugins environment: Local (Offline)'), 'Eklenti ortamı: Local (Çevrimdışı)');
+  assert.equal(translateDynamic('Finish signing in to Notion in your browser.'), 'Notion için oturum açmayı tarayıcınızda tamamlayın.');
+  assert.equal(translateDynamic('Managed by the CAD plugin'), 'CAD eklentisi tarafından yönetilir');
+  assert.equal(translateDynamic('Server "kicad" not found in config'), '"kicad" sunucusu yapılandırmada bulunamadı');
+});
+
 test('Rastgele kullanıcı içeriği ve kod metinleri değiştirilmemelidir', () => {
   assert.equal(translateDynamic('const x = 42;'), 'const x = 42;');
   assert.equal(translateDynamic('README.md'), 'README.md');

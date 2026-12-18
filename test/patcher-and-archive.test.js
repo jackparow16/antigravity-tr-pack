@@ -183,3 +183,26 @@ test('v2.40.0+ customWindowControls.js içindeki pencere düğme etiketleri Tür
   assert.ok(out.includes("maximize: 'Ekranı Kapla'"));
   assert.ok(out.includes("close: 'Kapat'"));
 });
+
+test('v2.42.0+ webviewBrowser.js içindeki Pano erişimi diyalogu Türkçeleştirilmelidir', () => {
+  const sampleWebview = [
+    '"use strict";',
+    'const promptOptions = {',
+    "  buttons: ['Allow', 'Block'],",
+    "  title: 'Clipboard access',",
+    '  message: `${origin} wants to read your clipboard.`,',
+    "  detail: 'Only allow clipboard access if you expect this site to paste text or data.',",
+    '};'
+  ].join('\n');
+  const sources = new Map([
+    ['dist/webviewBrowser.js', sampleWebview],
+    ['dist/preload.js', '"use strict";\n// preload\n']
+  ]);
+
+  const patched = transformDesktopSources(sources);
+  const out = patched.get('dist/webviewBrowser.js');
+  assert.ok(out.includes("buttons: ['İzin Ver', 'Engelle']"));
+  assert.ok(out.includes("title: 'Pano erişimi'"));
+  assert.ok(out.includes('`${origin} panonuzu okumak istiyor.`'));
+  assert.ok(out.includes('pano erişimine izin verin.'));
+});

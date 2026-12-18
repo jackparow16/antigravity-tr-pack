@@ -30,5 +30,13 @@
   "(optional, for shell workflows)": "(isteğe bağlı, kabuk iş akışları için)",
   "Gemini API Documentation in Google AI Studio": "Google AI Studio'da Gemini API Belgeleri",
   "Interactions API Guide": "Interactions API Kılavuzu",
-  "GitHub Repository (`google-gemini/gemini-skills`)": "GitHub Deposu (`google-gemini/gemini-skills`)"
+  "GitHub Repository (`google-gemini/gemini-skills`)": "GitHub Deposu (`google-gemini/gemini-skills`)",
+  "Build applications with the [[0]] and [[1]]. Covers text generation, stateful multi-turn chat, streaming, function calling, structured output, calibrated decisions ([[2]]), image generation and editing ([[3]] / Nano Banana 3), speech generation (TTS), Voice Design, Voice Replication, Voice Remixing, music generation, managed agents, Deep Research, and migrations from [[4]].": "[[0]] ve [[1]] ile uygulamalar geliştirin. Metin üretimi, durum korumalı çok turlu sohbet, akış, fonksiyon çağırma, yapılandırılmış çıktı, kalibre edilmiş kararlar ([[2]]), görsel üretimi ve düzenleme ([[3]] / Nano Banana 3), konuşma üretimi (TTS), Ses Tasarımı, Ses Çoğaltma, Ses Karıştırma, müzik üretimi, yönetilen ajanlar, Deep Research ve [[4]]'ten geçişleri kapsar.",
+  "Build low-latency, bidirectional voice and video applications over WebSockets with the [[0]] ([[1]] and [[2]]). Covers real-time audio/video streaming, Proactive Video, mid-session context updates, 2,000+ preset voices, background reasoning, asynchronous non-blocking tool calls, real-time transcription, live speech translation, and session management.": "[[0]] ([[1]] ve [[2]]) ile WebSocket üzerinden düşük gecikmeli, çift yönlü ses ve video uygulamaları geliştirin. Gerçek zamanlı ses/video akışı, Proaktif Video, oturum ortası bağlam güncellemeleri, 2.000+ hazır ses, arka plan akıl yürütme, eşzamansız engelleyici olmayan araç çağrıları, gerçek zamanlı döküm, canlı konuşma çevirisi ve oturum yönetimini kapsar.",
+  "\"Build a stateful multi-turn chat script using the Interactions API and the latest models.\"": "\"Interactions API ve en güncel modelleri kullanarak durum korumalı çok turlu bir sohbet betiği oluştur.\"",
+  "\"Create a real-time voice agent using the Gemini Live API and non-blocking function calling.\"": "\"Gemini Live API ve engelleyici olmayan fonksiyon çağırma kullanarak gerçek zamanlı bir ses ajanı oluştur.\"",
+  "\"Generate multi-speaker dialogue audio using the latest Gemini TTS models and [[0]] annotations.\"": "\"En güncel Gemini TTS modellerini ve [[0]] ek açıklamalarını kullanarak çok konuşmacılı diyalog sesi üret.\"",
+  "\"Use the [[0]] CLI to transcribe [[1]] to an SRT file and summarize the action items.\"": "\"[[1]] dosyasını SRT dosyasına dönüştürmek ve yapılacak maddeleri özetlemek için [[0]] CLI kullan.\"",
+  "\"Migrate [[0]] from [[1]] to [[2]].\"": "\"[[0]] dosyasını [[1]] yapısından [[2]] yapısına geçir.\"",
+  "GitHub Repository (": "GitHub Deposu ("
 }

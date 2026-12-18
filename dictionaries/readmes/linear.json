@@ -38,5 +38,9 @@
   "Authenticate": "Kimlik Doğrula",
   "Submit": "Gönder",
   "Antigravity's OAuth flow": "Antigravity OAuth akışı",
-  "Linear MCP documentation": "Linear MCP belgeleri"
+  "Linear MCP documentation": "Linear MCP belgeleri",
+  "Find issues, manage projects, and keep your work up to date.[[0]] Connect your code to the work happening in Linear.": "Kayıtları bulun, projeleri yönetin ve işlerinizi güncel tutun.[[0]] Kodunuzu Linear'da yürütülen çalışmalara bağlayın.",
+  "Find issues, manage projects, and keep your work up to date.": "Kayıtları bulun, projeleri yönetin ve işlerinizi güncel tutun.",
+  "Connect your code to the work happening in Linear.": "Kodunuzu Linear'da yürütülen çalışmalara bağlayın.",
+  "Installing the plugin is the first step. Connect your account before using Linear tools.": "İlk adım eklentiyi yüklemektir. Linear araçlarını kullanmadan önce hesabınızı bağlayın."
 }

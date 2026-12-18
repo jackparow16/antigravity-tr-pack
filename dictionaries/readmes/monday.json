@@ -17,5 +17,6 @@
   "monday.com MCP server": "monday.com MCP sunucusu",
   "Skills": "Beceriler",
   "Customizations → Plugins": "Özelleştirmeler → Eklentiler",
-  "Administration → AI governance → AI permissions": "Yönetim → Yapay zekâ yönetişimi → Yapay zekâ izinleri"
+  "Administration → AI governance → AI permissions": "Yönetim → Yapay zekâ yönetişimi → Yapay zekâ izinleri",
+  "Install the plugin from [[0]] in Antigravity, or from the terminal: [[1]]": "Eklentiyi Antigravity içindeki [[0]] bölümünden veya terminalden yükleyin: [[1]]"
 }

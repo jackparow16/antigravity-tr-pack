@@ -1,5 +1,37 @@
 # Değişiklik Günlüğü (*Changelog*)
 
+## [1.4.2] - 2026-12-18
+
+### Eklenenler ve İyileştirmeler
+- **Tüm Yerel ve Eklenti MCP İstem Açıklamaları (`dictionaries/ui-core.json` +33 kayıt):**
+  - `/` (eğik çizgi) menüsünde görünen **Graphify** (3 istem), **KiCad** (23 istem), **REA / Reverse Engineer Anything** (6 istem) ve **Flutter / Dart** (1 istem) MCP sunucu istem açıklamaları eksiksiz Türkçeleştirildi.
+  - AutoCAD (5), QGIS (4), Power BI (6) ve Access (1) MCP istemlerinin kapsandığı doğrulandı; `freecad-mcp` (`asset_creation_strategy`) isteminin sunucu tarafında boş açıklama döndürdüğü ve teknik komut adının (`mcp:...`) kasıtlı olarak korunduğu teyit edildi.
+- **v2.42.0 Eksik Noktalama Varyantları ve Dinamik MCP/Eklenti Kuralları (`dictionaries/ui-core.json` +18, `src/dynamic-rules.js` +25):**
+  - v2.42.0 i18n kataloğundan tespit edilen 18 üç nokta/nokta varyantı (`Loading…`, `Thinking…`, `Waiting…`, `Creating…`, `Processing...`, `Something went wrong.`, `Unknown error.` vb.) eklendi (`ui-core.json` toplam `6.158` kayıt).
+  - MCP kimlik doğrulama, hata, eklenti kurulum/ortam ve oturum açma dinamik şablon kuralları ile yeni `jsdom` + dinamik kural birim testleri eklendi.
+
+## [1.4.1] - 2026-12-18
+
+### Eklenenler ve İyileştirmeler
+- **Antigravity Desktop v2.42.0 Pano Erişimi Diyalogu ve i18n Kapsamı (`src/patcher.js`, `test/patcher-and-archive.test.js`, `dictionaries/ui-core.json`):**
+  - v2.42.0'da `dist/webviewBrowser.js` içine eklenen `Clipboard access` (*Pano erişimi*) yerel diyalogu (`Allow`/`Block` → `İzin Ver`/`Engelle`) yamaya ve birim testlerine eklendi.
+  - v2.42.0 yeni gömülü i18n kataloğundan **+179** yeni arayüz metni (`10-digit pairing code`, `Remote Control settings`, `Add custom server`, `Native audio dictation`, `Fork in New Sandbox`, `Browser Use unavailable`, `All plugins updated` vb.) `ui-core.json` içine eklendi (`6.106` kayıt).
+- **Yeni Robotik Eklenti Paketi ve CAD Beceri Güncellemeleri (`dictionaries/`):**
+  - `plugins.json`: 6 eklenti açıklaması ve 14 önerilen istem eklendi (`+20` kayıt).
+  - `skills.json`: `cad` ve yeni robotik eklentilerine ait 43 beceri + 2 kural eklendi (`+51` kayıt).
+  - `dictionaries/readmes/`: 5 yeni robotik eklentisi (`human-robot-interaction`, `robotics-overview`, `robotics-planning-and-control`, `robotics-simulation`, `robotics-hardware-design`) için toplam `199` blokluk eksiksiz README çevirisi eklendi.
+
+## [1.4.0] - 2026-12-18
+
+### Eklenenler ve İyileştirmeler
+- **Tam v2.41.3 i18n Arayüz Kataloğu Kapsamı (`dictionaries/ui-core.json` +1.752 kayıt):** Antigravity Desktop v2.41.3 gömülü i18n dil kataloğundan çıkarılan Ayarlar (*Settings*), MCP sunucuları, Eklentiler, Beceriler, Eklenti Pazarı, Tema (`/theme`), Bellek, Tarayıcı, Bilgisayar Kullanımı, Yardım, Kenar Çubuğu, Onay Kartları ve bildirim metinleri eklendi (`ui-core.json` toplam 5.926 kayıt).
+- **Genişletilmiş Dinamik Çoğul ve Şablon Kuralları (`src/dynamic-rules.js`, `test/dynamic-rules.test.js`):** 32 yeni ICU çoğul ve şablon kuralı eklendi (`# tools disabled/excluded`, `# items selected`, `# hidden hosts`, `(# subagents)`, `# banked resets available`, `No settings match “...”`, `Mute/Unmute mic (...)`, `Choose model for ...`, `Import cookies from Chrome (...)` vb.).
+- **Kapsamlı Eklenti README Yardım Çevirileri (`dictionaries/readmes/` +130 kayıt):** `cad.json` (+75), `graphify.json` (+23), `google-cloud-developer.json` (+8), `gemini-api.json` (+8), `robotics.json` (+7), `linear.json` (+4), `data-agent-kit-plugin.json` (+3), `android-cli-plugin.json` (+1) ve `monday.json` (+1) eksiksiz güncellendi.
+- **Yeni Beceri, Eklenti Pazarı ve Yerel Türkçe Eklenti Denetimi (`src/audit.js`, `dictionaries/`):**
+  - `src/audit.js`: Zaten Türkçe yazılmış yerel eklenti açıklamaları, önerilen istemler ve `README.md` dosyaları (`blender-mcp`, `freecad-mcp`, `shotcut-mcp`) otomatik kapsanan sayılacak biçimde güncellendi.
+  - `skills.json`: `reverse-engineer-anything` kullanıcı becerisi eklendi (`401/401` beceri, 0 eksik).
+  - `marketplace.json`: Güncellenen `google-cloud-developer` ile 7 yeni eklenti (`algolia-docsearch`, `braintrust`, `designkit`, `gc-ai`, `learnosity-build-aide`, `matrixify`, `tiiny-host`) ve 20 önerilen istem eklendi (`151/151` eklenti, `432/432` istem, 0 eksik).
+
 ## [1.3.9] - 2026-12-15
 
 ### Eklenenler ve İyileştirmeler

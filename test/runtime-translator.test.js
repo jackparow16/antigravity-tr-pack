@@ -336,3 +336,57 @@ test('@rules menüsündeki ham Markdown kural gövde önizlemeleri (tam metin ve
   assert.ok(doc.getElementById('outside-p').textContent.includes('Extra custom paragraph outside menu.'), 'Menü dışındaki uzun paragraflar kural önekiyle ezilmemelidir');
   dom.window.close();
 });
+
+test('Slash menüsündeki Graphify, KiCad, REA ve Flutter MCP istem açıklamaları çevrilmelidir', async () => {
+  const dom = await mountDom(`<!DOCTYPE html><html><body>
+    <div contenteditable="true" id="editor">
+      <div role="listbox" data-mention-menu="">
+        <div role="option">
+          <span data-testid="menu-option-label">mcp:freecad-mcp_freecad-live:asset_creation_strategy</span>
+          <span data-testid="menu-option-description"><span></span></span>
+        </div>
+        <div role="option">
+          <span data-testid="menu-option-label">mcp:graphify_graphify:explain_repo</span>
+          <span data-testid="menu-option-description"><span>Explain a repository from its <span data-testid="fuzzy-match-highlight">code graph</span>: purpose, entry points.</span></span>
+        </div>
+        <div role="option">
+          <span data-testid="menu-option-label">mcp:graphify_graphify:where_is</span>
+          <span data-testid="menu-option-description"><span>Find where a symbol is defined and what it connects to.</span></span>
+        </div>
+        <div role="option">
+          <span data-testid="menu-option-label">mcp:graphify_graphify:what_breaks</span>
+          <span data-testid="menu-option-description"><span>Callers, linked tests and impact of changing a symbol.</span></span>
+        </div>
+        <div role="option">
+          <span data-testid="menu-option-label">mcp:kicad:first_pcb</span>
+          <span data-testid="menu-option-description"><span>Guide an agent through a first-board workflow.</span></span>
+        </div>
+        <div role="option">
+          <span data-testid="menu-option-label">mcp:kicad:post_placement_routing</span>
+          <span data-testid="menu-option-description"><span>Route a placed PCB through DSN, FreeRouting, SES import, and DRC.</span></span>
+        </div>
+        <div role="option">
+          <span data-testid="menu-option-label">mcp:rea:trace_crash</span>
+          <span data-testid="menu-option-description"><span>Correlate a crash symptom with static call and reference evidence plus optional process capture observations.</span></span>
+        </div>
+        <div role="option">
+          <span data-testid="menu-option-label">mcp:flutter_dart-mcp-server:flutter_driver_user_journey_test</span>
+          <span data-testid="menu-option-description"><span>Prompts the LLM to attempt to accomplish a user journey in the running app using flutter driver...</span></span>
+        </div>
+      </div>
+    </div>
+  </body></html>`);
+
+  const doc = dom.window.document;
+  const labels = doc.querySelectorAll('[data-testid="menu-option-label"]');
+  const descs = doc.querySelectorAll('[data-testid="menu-option-description"]');
+  assert.equal(labels[0].textContent, 'mcp:freecad-mcp_freecad-live:asset_creation_strategy');
+  assert.equal(descs[1].textContent, 'Bir depoyu kod grafiği üzerinden açıkla: amaç ve giriş noktaları.');
+  assert.equal(descs[2].textContent, 'Bir sembolün nerede tanımlandığını ve nelere bağlandığını bul.');
+  assert.equal(descs[3].textContent, 'Bir sembolü değiştirmenin etkilediği çağıranlar, bağlantılı testler ve etki analizi.');
+  assert.equal(descs[4].textContent, 'Ajanı ilk kart (PCB) tasarım iş akışı boyunca yönlendir.');
+  assert.equal(descs[5].textContent, 'Yerleştirilmiş bir PCB’yi DSN dışa aktarımı, FreeRouting, SES içe aktarımı ve DRC adımlarıyla yollandır.');
+  assert.ok(descs[6].textContent.includes('çökme belirtisini'), `REA açıklaması çevrilmeli: ${descs[6].textContent}`);
+  assert.ok(descs[7].textContent.includes('flutter_driver'), `Kısaltılmış Flutter MCP açıklaması çevrilmeli: ${descs[7].textContent}`);
+  dom.window.close();
+});

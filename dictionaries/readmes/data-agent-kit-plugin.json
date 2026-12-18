@@ -48,5 +48,8 @@
   "mitigate prompt injection risks": "istem enjeksiyonu risklerini nasıl azaltacağınızı",
   "open an issue": "bir kayıt açın",
   "Data Agent Kit homepage": "Data Agent Kit ana sayfası",
-  "Data Agent Kit documentation": "Data Agent Kit belgeleri"
+  "Data Agent Kit documentation": "Data Agent Kit belgeleri",
+  "Grant the service account only the [[0]].": "Hizmet hesabına yalnızca [[0]] atayın.",
+  "Principal Access Boundary policies": "Principal Access Boundary (Asıl Erişim Sınırı) ilkelerini",
+  "Use [[0]] with a condition in the policy binding to restrict your agent's service accounts to intended projects.": "Ajanınızın hizmet hesaplarını hedeflenen projelerle sınırlandırmak için ilke bağlamasında koşullu [[0]] kullanın."
 }

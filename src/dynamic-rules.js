@@ -317,6 +317,221 @@ function translateDynamic(text) {
     return 'Yüklenen Medya (' + uploadedMedia[1].replace(/^Today\b/, 'Bugün').replace(/^Yesterday\b/, 'Dün') + ')';
   }
 
+  // v1.4.0: ICU çoğul ve sık görülen i18n şablon kuralları
+  const disabledTools = /^(\d+) tools? disabled$/.exec(text);
+  if (disabledTools) return disabledTools[1] + ' araç devre dışı';
+
+  const excludedTools = /^(\d+) tools? excluded$/.exec(text);
+  if (excludedTools) return excludedTools[1] + ' araç hariç tutuldu';
+
+  const itemsSelected = /^(\d+) items? selected$/.exec(text);
+  if (itemsSelected) return itemsSelected[1] + ' öğe seçildi';
+
+  const hiddenHosts = /^(\d+) hidden hosts?$/.exec(text);
+  if (hiddenHosts) return hiddenHosts[1] + ' gizli ana bilgisayar';
+
+  const subagentParen = /^\((\d+) subagents?\)$/.exec(text);
+  if (subagentParen) return '(' + subagentParen[1] + ' alt ajan)';
+
+  const showMoreSimple = /^Show (\d+) more$/.exec(text);
+  if (showMoreSimple) return showMoreSimple[1] + ' tane daha göster';
+
+  const showMoreRemaining = /^Show (\d+) more \((\d+) remaining\)$/.exec(text);
+  if (showMoreRemaining) return showMoreRemaining[1] + ' tane daha göster (' + showMoreRemaining[2] + ' kaldı)';
+
+  const showMoreSubagent = /^Show (\d+) more subagents?$/.exec(text);
+  if (showMoreSubagent) return showMoreSubagent[1] + ' alt ajan daha göster';
+
+  const plusMoreShowAll = /^\+(\d+) more \(Show all\)$/.exec(text);
+  if (plusMoreShowAll) return '+' + plusMoreShowAll[1] + ' daha (Tümünü göster)';
+
+  const bankedResets = /^(\d+) banked resets? available$/.exec(text);
+  if (bankedResets) return bankedResets[1] + ' birikmiş sıfırlama kullanılabilir';
+
+  const activeConvs = /^(\d+) active conversations?$/.exec(text);
+  if (activeConvs) return activeConvs[1] + ' etkin konuşma';
+
+  const markedRead = /^Marked (\d+) conversations? as read$/.exec(text);
+  if (markedRead) return markedRead[1] + ' konuşma okundu olarak işaretlendi';
+
+  const linesAdded = /^(\d+) lines? added$/.exec(text);
+  if (linesAdded) return linesAdded[1] + ' satır eklendi';
+
+  const linesRemoved = /^(\d+) lines? removed$/.exec(text);
+  if (linesRemoved) return linesRemoved[1] + ' satır silindi';
+
+  const linesAboveHidden = /^… \((\d+) lines? above hidden\)$/.exec(text);
+  if (linesAboveHidden) return '… (yukarıda ' + linesAboveHidden[1] + ' satır gizli)';
+
+  const commentCount = /^(\d+) comments?$/.exec(text);
+  if (commentCount) return commentCount[1] + ' yorum';
+
+  const reviewComments = /^Review (\d+) comments?$/.exec(text);
+  if (reviewComments) return reviewComments[1] + ' yorumu incele';
+
+  const resultCount = /^(\d+) results?$/.exec(text);
+  if (resultCount) return resultCount[1] + ' sonuç';
+
+  const conflictCount = /^(\d+) Conflicts?$/.exec(text);
+  if (conflictCount) return conflictCount[1] + ' Çakışma';
+
+  const stoppingTasks = /^Stopping (\d+) tasks?$/.exec(text);
+  if (stoppingTasks) return stoppingTasks[1] + ' görev durduruluyor';
+
+  const stopSelected = /^Stop (\d+) selected$/.exec(text);
+  if (stopSelected) return 'Seçili ' + stopSelected[1] + ' öğeyi durdur';
+
+  const stopItems = /^Stop (\d+) items?\?$/.exec(text);
+  if (stopItems) return stopItems[1] + ' öğe durdurulsun mu?';
+
+  const commitChanges = /^Commit (\d+) file changes?$/.exec(text);
+  if (commitChanges) return commitChanges[1] + ' dosya değişikliğini commit et';
+
+  const preparingTools = /^Preparing tool calls \((\d+)\)$/.exec(text);
+  if (preparingTools) return 'Araç çağrıları hazırlanıyor (' + preparingTools[1] + ')';
+
+  const importedItems = /^Imported (\d+) items? into Antigravity\.$/.exec(text);
+  if (importedItems) return importedItems[1] + ' öğe Antigravity’ye içe aktarıldı.';
+
+  const noSettingsMatch = /^No settings match [“"](.+)[”"]$/.exec(text);
+  if (noSettingsMatch) return '“' + noSettingsMatch[1] + '” ile eşleşen ayar bulunamadı';
+
+  const openInWs = /^Open in (.+)$/.exec(text);
+  if (openInWs && openInWs[1].length <= 80 && !/^(Browser|Terminal|New Tab|New Window)$/.test(openInWs[1])) {
+    return openInWs[1] + ' içinde aç';
+  }
+
+  const chooseModelFor = /^Choose model for (.+)$/.exec(text);
+  if (chooseModelFor) return chooseModelFor[1] + ' için model seç';
+
+  const micToggle = /^(Mute|Unmute) mic \(([^)]+)\)$/.exec(text);
+  if (micToggle) return (micToggle[1] === 'Mute' ? 'Mikrofonu kapat (' : 'Mikrofonu aç (') + micToggle[2] + ')';
+
+  const reqRead = /^Requesting permission to read (.+)$/.exec(text);
+  if (reqRead) return 'Okuma izni isteniyor: ' + reqRead[1];
+
+  const quotaResetAt = /^Your quota for this model resets at (.+)$/.exec(text);
+  if (quotaResetAt) return 'Bu model için kotanız şu saatte sıfırlanır: ' + quotaResetAt[1];
+
+  const importCookiesChrome = /^Import cookies from Chrome \(([^)]+)\)$/.exec(text);
+  if (importCookiesChrome) return 'Chrome’dan çerezleri içe aktar (' + importCookiesChrome[1] + ')';
+
+  const mcpPluginFailed = /^The MCP server "([^"]+)" from plugin "([^"]+)" failed to start\.$/.exec(text);
+  if (mcpPluginFailed) return '"' + mcpPluginFailed[2] + '" eklentisindeki "' + mcpPluginFailed[1] + '" MCP sunucusu başlatılamadı.';
+
+  const mcpFailed = /^The MCP server "([^"]+)" failed to start\.$/.exec(text);
+  if (mcpFailed) return '"' + mcpFailed[1] + '" MCP sunucusu başlatılamadı.';
+
+  const stepsRatio = /^(\d+\/\d+) steps$/.exec(text);
+  if (stepsRatio) return stepsRatio[1] + ' adım';
+
+  const timerLabel = /^(\d+)([smh]) timer$/.exec(text);
+  if (timerLabel) return timerLabel[1] + ({ s: ' sn', m: ' dk', h: ' sa' }[timerLabel[2]]) + ' zamanlayıcı';
+
+  const timeLeftShort = /^(\d+)([smh]) left$/.exec(text);
+  if (timeLeftShort) return timeLeftShort[1] + ({ s: ' sn', m: ' dk', h: ' sa' }[timeLeftShort[2]]) + ' kaldı';
+
+  const waitingTimer = /^Waiting for (\d+)([smh]) timer, (\d+)([smh]) left$/.exec(text);
+  if (waitingTimer) {
+    const u = { s: ' sn', m: ' dk', h: ' sa' };
+    return waitingTimer[1] + u[waitingTimer[2]] + ' zamanlayıcı bekleniyor, ' + waitingTimer[3] + u[waitingTimer[4]] + ' kaldı';
+  }
+
+  if (text === 'Explored, ran command') return 'İncelendi, komut çalıştırıldı';
+  if (text === 'Explored, ran commands') return 'İncelendi, komutlar çalıştırıldı';
+
+  const msgFrom = /^Message from (.+)$/.exec(text);
+  if (msgFrom) return msgFrom[1] + ' tarafından mesaj';
+
+  const convPrefix = /^Conversation: (.+)$/.exec(text);
+  if (convPrefix) return 'Konuşma: ' + convPrefix[1];
+
+  const uploadedMediaIdx = /^Uploaded Media (\d+) \((.+)\)$/.exec(text);
+  if (uploadedMediaIdx) {
+    return 'Yüklenen Medya ' + uploadedMediaIdx[1] + ' (' + uploadedMediaIdx[2].replace(/^Today\b/, 'Bugün').replace(/^Yesterday\b/, 'Dün') + ')';
+  }
+
+  // v1.4.2: MCP sunucu ve eklenti şablon kuralları
+  const mcpErr = /^MCP error: (.+)$/.exec(text);
+  if (mcpErr) return 'MCP hatası: ' + mcpErr[1];
+
+  const mcpAuthPlugin = /^MCP server (.+) requires authentication: sign in to "([^"]+)" in the Accounts section of plugin "([^"]+)"$/.exec(text);
+  if (mcpAuthPlugin) {
+    return mcpAuthPlugin[1] + ' MCP sunucusu kimlik doğrulaması gerektiriyor: "' + mcpAuthPlugin[3] + '" eklentisinin Hesaplar bölümünden "' + mcpAuthPlugin[2] + '" hesabıyla oturum açın';
+  }
+
+  const mcpAuth = /^MCP server (.+) requires authentication$/.exec(text);
+  if (mcpAuth) return mcpAuth[1] + ' MCP sunucusu kimlik doğrulaması gerektiriyor';
+
+  const noMcpFound = /^No MCP servers found for [“"](.+)[”"]$/.exec(text);
+  if (noMcpFound) return '“' + noMcpFound[1] + '” için MCP sunucusu bulunamadı';
+
+  const errRefreshMcp = /^Error refreshing MCP servers: (.+)$/.exec(text);
+  if (errRefreshMcp) return 'MCP sunucuları yenilenirken hata oluştu: ' + errRefreshMcp[1];
+
+  const errRestart = /^Error restarting (.+?): (.+)$/.exec(text);
+  if (errRestart) return errRestart[1] + ' yeniden başlatılırken hata oluştu: ' + errRestart[2];
+
+  const failTurnOn = /^Failed to turn on (.+?): (.+)$/.exec(text);
+  if (failTurnOn) return failTurnOn[1] + ' etkinleştirilemedi: ' + failTurnOn[2];
+
+  const failAddServer = /^Failed to add server: (.+)$/.exec(text);
+  if (failAddServer) return 'Sunucu eklenemedi: ' + failAddServer[1];
+
+  const addedFailedStart = /^Added (.+), but it failed to start$/.exec(text);
+  if (addedFailedStart) return addedFailedStart[1] + ' eklendi ancak başlatılamadı';
+
+  const errToggleTool = /^Error toggling tool: (.+)$/.exec(text);
+  if (errToggleTool) return 'Araç durumu değiştirilirken hata oluştu: ' + errToggleTool[1];
+
+  const updatedPlugins = /^Updated (\d+) plugins?$/.exec(text);
+  if (updatedPlugins) return updatedPlugins[1] + ' eklenti güncellendi';
+
+  const pluginInstalled = /^Plugin installed: (.+)$/.exec(text);
+  if (pluginInstalled) return 'Eklenti kuruldu: ' + pluginInstalled[1];
+
+  const pluginsEnvOffline = /^Plugins environment: (.+) \(Offline\)$/.exec(text);
+  if (pluginsEnvOffline) return 'Eklenti ortamı: ' + pluginsEnvOffline[1] + ' (Çevrimdışı)';
+
+  const pluginsEnv = /^Plugins environment: (.+)$/.exec(text);
+  if (pluginsEnv) return 'Eklenti ortamı: ' + pluginsEnv[1];
+
+  const pluginsDot = /^Plugins · (.+)$/.exec(text);
+  if (pluginsDot) return 'Eklentiler · ' + pluginsDot[1];
+
+  const pluginsIn = /^Plugins in (.+)$/.exec(text);
+  if (pluginsIn) return pluginsIn[1] + ' bölümündeki eklentiler';
+
+  const pluginPrefix = /^Plugin: (.+)$/.exec(text);
+  if (pluginPrefix) return 'Eklenti: ' + pluginPrefix[1];
+
+  const toolPrefix = /^Tool: (.+)$/.exec(text);
+  if (toolPrefix) return 'Araç: ' + toolPrefix[1];
+
+  const commandPrefix = /^Command: (.+)$/.exec(text);
+  if (commandPrefix) return 'Komut: ' + commandPrefix[1];
+
+  const signInTo = /^Sign in to (.+)$/.exec(text);
+  if (signInTo && signInTo[1].length <= 60) return signInTo[1] + ' ile oturum aç';
+
+  const signedInAs = /^Signed in: (.+)$/.exec(text);
+  if (signedInAs) return 'Oturum açıldı: ' + signedInAs[1];
+
+  const finishSignIn = /^Finish signing in to (.+) in your browser\.$/.exec(text);
+  if (finishSignIn) return finishSignIn[1] + ' için oturum açmayı tarayıcınızda tamamlayın.';
+
+  const needsSignIn = /^(.+) needs you to sign in before it can be used\.$/.exec(text);
+  if (needsSignIn) return needsSignIn[1] + ' kullanılabilmesi için önce oturum açmanız gerekiyor.';
+
+  const managedByPlugin = /^Managed by the (.+) plugin$/.exec(text);
+  if (managedByPlugin) return managedByPlugin[1] + ' eklentisi tarafından yönetilir';
+
+  const moreActionsFor = /^More actions for (.+)$/.exec(text);
+  if (moreActionsFor) return moreActionsFor[1] + ' için diğer işlemler';
+
+  const serverNotInConfig = /^Server "([^"]+)" not found in config$/.exec(text);
+  if (serverNotInConfig) return '"' + serverNotInConfig[1] + '" sunucusu yapılandırmada bulunamadı';
+
   return text;
 }
 

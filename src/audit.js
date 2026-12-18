@@ -284,9 +284,13 @@ function auditTranslations(options = {}) {
     marketplacePrompts: []
   };
 
+  const isAlreadyTurkish = (val) =>
+    typeof val === 'string' &&
+    (/[çğıöşüÇĞİÖŞÜ]/.test(val) || /\b(ile|kontrol et|listele|incele|durumunu|kurulum|ortam|dosya)\b/i.test(val));
+
   let translatedPlugins = 0;
   for (const item of pluginScan.plugins) {
-    if (lookupTranslation(loaded, item.text) !== null) {
+    if (lookupTranslation(loaded, item.text) !== null || isAlreadyTurkish(item.text)) {
       translatedPlugins++;
     } else {
       missing.plugins.push({ ...item, normalized: normalizeKey(item.text) });
@@ -295,7 +299,7 @@ function auditTranslations(options = {}) {
 
   let translatedPrompts = 0;
   for (const item of pluginScan.suggestedPrompts) {
-    if (lookupTranslation(loaded, item.text) !== null) {
+    if (lookupTranslation(loaded, item.text) !== null || isAlreadyTurkish(item.text)) {
       translatedPrompts++;
     } else {
       missing.suggestedPrompts.push({ ...item, normalized: normalizeKey(item.text) });
@@ -375,7 +379,15 @@ function auditTranslations(options = {}) {
   const readmePending = [];
   for (const rm of pluginScan.readmes) {
     const entries = loaded.readmeDictionaries.byPlugin[rm.plugin];
-    if (entries && Object.keys(entries).length > 0) {
+    let nativeTurkish = false;
+    if (!entries || Object.keys(entries).length === 0) {
+      try {
+        const rawMd = fs.readFileSync(path.join(roots.pluginsDir, rm.file), 'utf8');
+        const trChars = (rawMd.match(/[çğıöşüÇĞİÖŞÜ]/g) || []).length;
+        nativeTurkish = trChars >= 10;
+      } catch (_) {}
+    }
+    if ((entries && Object.keys(entries).length > 0) || nativeTurkish) {
       readmeCovered.push(rm);
     } else {
       readmePending.push(rm);
