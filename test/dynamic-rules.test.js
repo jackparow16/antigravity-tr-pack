@@ -76,6 +76,21 @@ test('v1.4.2 MCP sunucu ve eklenti şablon kuralları doğru çevrilmelidir', ()
   assert.equal(translateDynamic('Server "kicad" not found in config'), '"kicad" sunucusu yapılandırmada bulunamadı');
 });
 
+test('v1.4.3 Antigravity v2.43.0 dinamik şablon kuralları doğru çevrilmelidir', () => {
+  assert.equal(translateDynamic('Plugins (49)'), 'Eklentiler (49)');
+  assert.equal(translateDynamic('3 auto-updated'), '3 otomatik güncellendi');
+  assert.equal(translateDynamic('Imported 5 items.'), '5 öğe içe aktarıldı.');
+  assert.equal(translateDynamic('2 images'), '2 görsel');
+  assert.equal(translateDynamic('Question 2 of 5'), 'Soru 2 / 5');
+  assert.equal(translateDynamic('Your plan: Google AI Pro'), 'Planınız: Google AI Pro');
+  assert.equal(translateDynamic('Managed by Acme Corp'), 'Acme Corp tarafından yönetilir');
+  assert.equal(translateDynamic('No sites match “example.com”.'), '“example.com” ile eşleşen site bulunamadı.');
+  assert.equal(translateDynamic('Search for "kicad" in the Marketplace'), 'Eklenti Pazarı’nda "kicad" ara');
+  assert.equal(translateDynamic('Authenticated as serdar'), 'serdar olarak doğrulandı');
+  assert.equal(translateDynamic('Expires in 2 hours'), '2 saat içinde süresi dolar');
+  assert.equal(translateDynamic('Open Subagent: Araştırmacı (flash)'), 'Alt Ajanı Aç: Araştırmacı (flash)');
+});
+
 test('Rastgele kullanıcı içeriği ve kod metinleri değiştirilmemelidir', () => {
   assert.equal(translateDynamic('const x = 42;'), 'const x = 42;');
   assert.equal(translateDynamic('README.md'), 'README.md');

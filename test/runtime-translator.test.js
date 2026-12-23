@@ -390,3 +390,35 @@ test('Slash menüsündeki Graphify, KiCad, REA ve Flutter MCP istem açıklamala
   assert.ok(descs[7].textContent.includes('flutter_driver'), `Kısaltılmış Flutter MCP açıklaması çevrilmeli: ${descs[7].textContent}`);
   dom.window.close();
 });
+
+test('v2.43.0 yeni arayüz metinleri, pazar yerleri ve memory yerleşik becerisi çevrilmelidir', async () => {
+  const dom = await mountDom(`<!DOCTYPE html><html><body>
+    <section id="settings-243">
+      <h3>Response Language</h3>
+      <p>Choose the preferred language for agent responses. Code, identifiers, and commands stay in their project language.</p>
+      <h3>Memory</h3>
+      <p>Remember your preferences across local chats. Uses your quota.</p>
+      <button>Add marketplace</button>
+      <span>Remote Computer Permissions</span>
+    </section>
+    <div contenteditable="true" id="editor">
+      <div role="listbox" data-mention-menu="">
+        <div role="option">
+          <span data-testid="menu-option-label">memory</span>
+          <span data-testid="menu-option-description"><span>Review, understand, update, or delete what the agent remembers across chats.</span></span>
+        </div>
+      </div>
+    </div>
+  </body></html>`);
+
+  const doc = dom.window.document;
+  assert.ok(doc.getElementById('settings-243').textContent.includes('Yanıt Dili'));
+  assert.ok(doc.getElementById('settings-243').textContent.includes('Bellek'));
+  assert.ok(doc.getElementById('settings-243').textContent.includes('Pazar yeri ekle'));
+  assert.ok(doc.getElementById('settings-243').textContent.includes('Uzak Bilgisayar İzinleri'));
+  assert.equal(
+    doc.querySelector('[data-testid="menu-option-description"]').textContent,
+    'Ajanın sohbetler arasında hatırladığı bilgileri inceleyin, anlayın, güncelleyin veya silin.'
+  );
+  dom.window.close();
+});

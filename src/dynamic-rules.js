@@ -532,6 +532,69 @@ function translateDynamic(text) {
   const serverNotInConfig = /^Server "([^"]+)" not found in config$/.exec(text);
   if (serverNotInConfig) return '"' + serverNotInConfig[1] + '" sunucusu yapılandırmada bulunamadı';
 
+  // v1.4.3: Antigravity v2.43.0 dinamik şablon kuralları
+  const pluginsCount = /^Plugins \((\d+)\)$/.exec(text);
+  if (pluginsCount) return 'Eklentiler (' + pluginsCount[1] + ')';
+
+  const autoUpdatedCount = /^(\d+) auto-updated$/.exec(text);
+  if (autoUpdatedCount) return autoUpdatedCount[1] + ' otomatik güncellendi';
+
+  const importedSimple = /^Imported (\d+) items?\.$/.exec(text);
+  if (importedSimple) return importedSimple[1] + ' öğe içe aktarıldı.';
+
+  const imageCount = /^(\d+) images?$/.exec(text);
+  if (imageCount) return imageCount[1] + ' görsel';
+
+  const runningSimple = /^(\d+) running$/.exec(text);
+  if (runningSimple) return runningSimple[1] + ' çalışıyor';
+
+  const questionOf = /^Question (\d+) of (\d+)$/.exec(text);
+  if (questionOf) return 'Soru ' + questionOf[1] + ' / ' + questionOf[2];
+
+  const yourPlan = /^Your plan: (.+)$/.exec(text);
+  if (yourPlan) return 'Planınız: ' + yourPlan[1];
+
+  const managedByOrg = /^Managed by (.+)$/.exec(text);
+  if (managedByOrg && !/^the .+ plugin$/.test(managedByOrg[1]) && managedByOrg[1].length <= 80) {
+    return managedByOrg[1] + ' tarafından yönetilir';
+  }
+
+  const quotaReached = /^Your quota for (.+?) has been reached\. Switch to another available model to continue\.$/.exec(text);
+  if (quotaReached) {
+    return quotaReached[1] + ' için kotanıza ulaştınız. Devam etmek için kullanılabilir başka bir modele geçin.';
+  }
+
+  const quotaModelResets = /^Your quota for (.+?) resets at (.+)\.$/.exec(text);
+  if (quotaModelResets) {
+    return quotaModelResets[1] + ' için kotanız şu saatte sıfırlanır: ' + quotaModelResets[2] + '.';
+  }
+
+  const marketplaceNotSynced = /^(.+) has not synced yet\. Its plugins show up here once it has\.$/.exec(text);
+  if (marketplaceNotSynced) {
+    return marketplaceNotSynced[1] + ' henüz eşitlenmedi. Eşitlendiğinde eklentileri burada görünecektir.';
+  }
+
+  const noSitesMatch = /^No sites match [“"](.+)[”"]\.$/.exec(text);
+  if (noSitesMatch) return '“' + noSitesMatch[1] + '” ile eşleşen site bulunamadı.';
+
+  const searchMarketplace = /^Search for "([^"]+)" in the Marketplace$/.exec(text);
+  if (searchMarketplace) return 'Eklenti Pazarı’nda "' + searchMarketplace[1] + '" ara';
+
+  const moveConv = /^Move this conversation to "([^"]+)"\?$/.exec(text);
+  if (moveConv) return 'Bu konuşma "' + moveConv[1] + '" projesine taşınsın mı?';
+
+  const authAs = /^Authenticated as (.+)$/.exec(text);
+  if (authAs) return authAs[1] + ' olarak doğrulandı';
+
+  const expiresIn = /^Expires in (.+)$/.exec(text);
+  if (expiresIn) {
+    const time = duration(expiresIn[1]);
+    return (time ? time : expiresIn[1]) + ' içinde süresi dolar';
+  }
+
+  const openSubagent = /^Open Subagent: (.+) \(([^)]+)\)$/.exec(text);
+  if (openSubagent) return 'Alt Ajanı Aç: ' + openSubagent[1] + ' (' + openSubagent[2] + ')';
+
   return text;
 }
 

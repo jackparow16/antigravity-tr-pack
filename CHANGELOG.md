@@ -1,5 +1,17 @@
 # Değişiklik Günlüğü (*Changelog*)
 
+## [1.4.3] - 2026-12-23
+
+### Eklenenler ve İyileştirmeler
+- **Antigravity Desktop v2.43.0 Tam Arayüz ve i18n Kapsamı (`dictionaries/ui-core.json` +172, `src/dynamic-rules.js` +17):**
+  - v2.43.0 gömülü i18n kataloğundan gelen **Yanıt Dili (*Response Language*)**, **Bellek (*Memory* / *Saved memories*)**, **Özel Pazar Yerleri (*Add/Manage marketplaces*)**, **Uzak Bilgisayar İzinleri (*Remote Computer Permissions*)**, **Bulut Konuşması Arşivleme**, **Video/Ses Oynatıcı Kontrolleri**, **Kullandıkça Öde / Üçüncü Taraf Modeller** ve **Başka Yapay Zekâ Uygulamasından İçe Aktarma** metinleri eklendi (`ui-core.json` toplam `6.330` kayıt).
+  - `Plugins (N)`, `N auto-updated`, `Imported N items.`, `Question X of Y`, `Your plan: ...`, `Managed by ...`, `No sites match “...”`, `Search for "..." in the Marketplace`, `Expires in ...` gibi 17 yeni dinamik şablon kuralı eklendi.
+  - v2.43.0 `dist/menu.js` (`configureViewZoomMenu`) ve diğer 10 Electron ana süreç dosyasının yama uyumluluğu doğrulandı.
+- **Yeni Yerleşik Beceri ve Güncellenen Eklenti/Beceri/README Çevirileri (`dictionaries/`):**
+  - `plugins.json`: Yeni kurulan `earth-science` (açıklama + 3 önerilen istem) ile güncellenen `cad` ve `gemini-api` eklenti açıklamaları eklendi (`50/50` eklenti, `134/134` istem, 0 eksik).
+  - `skills.json`: Yeni yerleşik `memory` becerisi, `earth-science` eklentisinin 6 becerisi ve `AGENTS.md` kural önizlemesi ile güncellenen `chembl-database`, `cheminformatics-ml`, `gemini-embeddings-rag` ve `gemini-live-api-dev` becerileri eklendi (`383/383` beceri, `14/14` kural, 0 eksik).
+  - `readmes/cad.json` (+7) ve `readmes/gemini-api.json` (+2) güncellenen README blokları eklendi.
+
 ## [1.4.2] - 2026-12-18
 
 ### Eklenenler ve İyileştirmeler

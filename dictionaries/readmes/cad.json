@@ -81,5 +81,12 @@
   "Optional user-installed local binary (invoked via subprocess only)": "İsteğe bağlı kullanıcı tarafından kurulan yerel ikili dosya (yalnızca alt süreç üzerinden çağrılır)",
   "Commercial Pro CAD / ECAD / CAE Suites": "Ticari Profesyonel CAD / ECAD / CAE Paketleri",
   "Commercial (BYOL)": "Ticari (Kendi Lisansını Getir / BYOL)",
-  "User's own licensed workstation or tenant": "Kullanıcının kendi lisanslı iş istasyonu veya kiracı ortamı"
+  "User's own licensed workstation or tenant": "Kullanıcının kendi lisanslı iş istasyonu veya kiracı ortamı",
+  "Start immediately with zero commercial licenses on Linux, macOS, or Windows (local open-source 3D B-Rep CAD, 3D printing DFM, PCB DRC, SPICE, FEA, contact physics, and studio rendering).": "Linux, macOS veya Windows’ta ticari lisans gerekmeden hemen başlayın (yerel açık kaynak 3B B-Rep CAD, 3B baskı DFM, PCB DRC, SPICE, FEA, temas fiziği ve stüdyo işleme).",
+  "[[0]] on Linux, macOS, or Windows (local open-source 3D B-Rep CAD, 3D printing DFM, PCB DRC, SPICE, FEA, contact physics, and studio rendering).": "Linux, macOS veya Windows’ta [[0]] (yerel açık kaynak 3B B-Rep CAD, 3B baskı DFM, PCB DRC, SPICE, FEA, temas fiziği ve stüdyo işleme).",
+  "Start immediately with zero commercial licenses": "Ticari lisans gerekmeden hemen başlayın",
+  "Inspect in 3D/2D directly inside chat": "Doğrudan sohbet içinde 3B/2B inceleyin",
+  "[[0]] with the bundled offline viewport ([[1]]/[[2]], [[3]], [[4]], [[5]]/[[6]], [[7]], [[8]], [[9]], [[10]]/[[11]], [[12]], [[13]]) — live section planes, staged explode, kinematic scrubbing, and 3-way B-Rep diffs.": "Yerleşik çevrimdışı görüntüleyiciyle ([[1]]/[[2]], [[3]], [[4]], [[5]]/[[6]], [[7]], [[8]], [[9]], [[10]]/[[11]], [[12]], [[13]]) [[0]] — canlı kesit düzlemleri, kademeli patlatılmış görünüm, kinematik zaman kaydırma ve 3 yönlü B-Rep farkları.",
+  "Bring your own desktop & cloud CAD/ECAD/CAE/BIM/PLM suites (BYOL)": "Kendi masaüstü ve bulut CAD/ECAD/CAE/BIM/PLM paketlerinizi getirin (BYOL)",
+  "[[0]] for non-destructive live-session edits, safe working copies, and native solver runs locally on Windows, over SSH, or via cloud APIs.": "Windows’ta yerel olarak, SSH üzerinden veya bulut API’leriyle tahribatsız canlı oturum düzenlemeleri, güvenli çalışma kopyaları ve yerel çözücü çalıştırmaları için [[0]]."
 }
